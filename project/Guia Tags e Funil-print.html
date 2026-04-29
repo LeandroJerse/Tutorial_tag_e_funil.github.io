@@ -1,0 +1,2475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Guia · Tags e Funil de Atendimento — Blips</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Brand */
+    --brand:        #F5B526;
+    --brand-ink:    #B07E08;
+    --brand-soft:   #FFF6DD;
+    --brand-line:   #F2D87A;
+
+    /* Surface — warm paper */
+    --bg:           #FAF8F3;
+    --paper:        #FFFFFF;
+    --paper-2:      #F4F1EA;
+    --rule:         #E7E2D5;
+    --rule-soft:    #EFEBDF;
+
+    /* Ink */
+    --ink:          #1B1A17;
+    --ink-2:        #34322D;
+    --ink-3:        #56534B;
+    --ink-4:        #807B6F;
+    --ink-5:        #A8A395;
+
+    /* Semantic */
+    --pos:          #1E7E50;
+    --pos-soft:     #E6F3EC;
+    --pos-line:     #BFE0CD;
+    --neg:          #B23A3A;
+    --neg-soft:     #FAEAEA;
+    --neg-line:     #ECC4C4;
+    --info:         #1F5FA8;
+    --info-soft:    #E8F0FA;
+    --info-line:    #C5D8EE;
+    --warn-ink:     #8A5A00;
+    --warn-soft:    #FFF1CC;
+    --warn-line:    #F0DA98;
+    --violet:       #6E4AB1;
+    --violet-soft:  #F0EAFA;
+
+    /* Shape */
+    --radius-sm:    6px;
+    --radius:       10px;
+    --radius-lg:    14px;
+    --shadow-sm:    0 1px 0 rgba(20,18,12,0.04), 0 1px 2px rgba(20,18,12,0.04);
+    --shadow:       0 1px 0 rgba(20,18,12,0.04), 0 8px 24px -12px rgba(20,18,12,0.10);
+
+    --content-w:    760px;
+    --sidebar-w:    280px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink-2);
+    font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection { background: var(--brand-soft); color: var(--ink); }
+
+  a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--brand-line); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+  a:hover { text-decoration-color: var(--brand); }
+
+  /* ── LAYOUT SHELL ── */
+  .shell {
+    display: grid;
+    grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+    max-width: 1280px;
+    margin: 0 auto;
+    align-items: start;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: 28px 28px 28px 32px;
+    border-right: 1px solid var(--rule);
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    overflow-y: auto;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .brand-logo {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+  .brand-name {
+    font-family: 'IBM Plex Serif', serif;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .brand-sub {
+    font-size: 11px;
+    color: var(--ink-4);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-top: 1px;
+  }
+
+  .toc-title {
+    font-family: 'IBM Plex Serif', serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-4);
+    margin-bottom: 10px;
+    padding-left: 22px;
+  }
+  .toc-list {
+    list-style: none;
+    counter-reset: toc;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .toc-list li { counter-increment: toc; }
+  .toc-list a {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 7px 12px 7px 22px;
+    font-size: 13.5px;
+    color: var(--ink-3);
+    text-decoration: none;
+    border-radius: 6px;
+    border-left: 2px solid transparent;
+    line-height: 1.4;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .toc-list a::before {
+    content: counter(toc, decimal-leading-zero);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    color: var(--ink-5);
+    flex-shrink: 0;
+    margin-top: 1px;
+    letter-spacing: 0.02em;
+  }
+  .toc-list a:hover {
+    color: var(--ink);
+    background: var(--paper-2);
+  }
+  .toc-list a.is-active {
+    color: var(--ink);
+    background: var(--brand-soft);
+    border-left-color: var(--brand);
+    font-weight: 500;
+  }
+  .toc-list a.is-active::before { color: var(--brand-ink); }
+
+  .sidebar-footer {
+    margin-top: auto;
+    padding-top: 18px;
+    border-top: 1px solid var(--rule);
+    font-size: 11.5px;
+    color: var(--ink-4);
+    line-height: 1.55;
+  }
+  .sidebar-footer strong { color: var(--ink-3); font-weight: 600; }
+
+  /* ── CONTENT COLUMN ── */
+  .content {
+    padding: 0 56px 120px;
+    min-width: 0;
+  }
+  .content-inner {
+    max-width: var(--content-w);
+    margin: 0 auto;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 88px 0 56px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 56px;
+    position: relative;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--ink-3);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 5px 12px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--brand);
+    border-radius: 50%;
+  }
+  .hero h1 {
+    font-family: 'IBM Plex Serif', serif;
+    font-weight: 500;
+    font-size: 52px;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 20px;
+    text-wrap: balance;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--brand-ink);
+    font-weight: 400;
+  }
+  .hero-lede {
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--ink-3);
+    max-width: 600px;
+    text-wrap: pretty;
+  }
+  .hero-meta {
+    margin-top: 36px;
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
+    color: var(--ink-4);
+    letter-spacing: 0.02em;
+  }
+  .hero-meta div { display: flex; flex-direction: column; gap: 2px; }
+  .hero-meta .k {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-5);
+  }
+  .hero-meta .v { color: var(--ink-2); font-weight: 500; }
+
+  /* ── SECTION ── */
+  section.doc-section {
+    margin-bottom: 84px;
+    scroll-margin-top: 24px;
+  }
+  .section-head {
+    margin-bottom: 32px;
+  }
+  .section-num {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 10px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--ink-4);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .section-num::before {
+    content: '';
+    width: 22px;
+    height: 1px;
+    background: var(--brand);
+    align-self: center;
+  }
+  h2.section-title {
+    font-family: 'IBM Plex Serif', serif;
+    font-weight: 500;
+    font-size: 36px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  /* ── PROSE ── */
+  .prose p {
+    color: var(--ink-2);
+    margin-bottom: 16px;
+    font-size: 16px;
+    line-height: 1.7;
+    text-wrap: pretty;
+  }
+  .prose p:last-child { margin-bottom: 0; }
+  .prose strong { color: var(--ink); font-weight: 600; }
+  .prose em { font-style: italic; color: var(--ink-2); }
+  .prose code {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13.5px;
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    padding: 1px 6px;
+    border-radius: 4px;
+    color: var(--ink);
+  }
+
+  h3.h3 {
+    font-family: 'IBM Plex Serif', serif;
+    font-weight: 600;
+    font-size: 22px;
+    line-height: 1.3;
+    color: var(--ink);
+    margin: 44px 0 14px;
+    letter-spacing: -0.01em;
+  }
+  h4.h4 {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-4);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 28px 0 12px;
+  }
+
+  /* ── DROP CAP for first paragraph of section ── */
+  .lede-p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
+  .lede-p::first-letter {
+    font-family: 'IBM Plex Serif', serif;
+    font-weight: 500;
+    font-size: 56px;
+    line-height: 0.9;
+    float: left;
+    padding: 6px 10px 0 0;
+    color: var(--ink);
+  }
+
+  /* ── SCREENSHOT ── */
+  figure.shot {
+    margin: 28px 0;
+    border-radius: var(--radius);
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  figure.shot .shot-inner {
+    background:
+      linear-gradient(var(--paper-2), var(--paper-2)),
+      repeating-linear-gradient(45deg, transparent 0 8px, rgba(0,0,0,0.02) 8px 9px);
+    padding: 18px;
+    border-bottom: 1px solid var(--rule);
+  }
+  figure.shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 80px;
+    border-radius: 6px;
+    border: 1px solid var(--rule);
+    background:
+      linear-gradient(var(--paper), var(--paper)),
+      repeating-linear-gradient(135deg, var(--paper) 0 12px, var(--paper-2) 12px 13px);
+    color: var(--ink-4);
+    font-size: 12px;
+    font-style: italic;
+    text-align: center;
+    line-height: 1.5;
+    padding: 0;
+  }
+  figure.shot figcaption {
+    padding: 12px 18px;
+    font-size: 13px;
+    color: var(--ink-3);
+    font-style: italic;
+    line-height: 1.5;
+    background: var(--paper);
+  }
+  figure.shot figcaption::before {
+    content: 'Fig. ';
+    font-family: 'IBM Plex Mono', monospace;
+    font-style: normal;
+    font-size: 11px;
+    color: var(--brand-ink);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-right: 4px;
+    font-weight: 500;
+  }
+  /* Image fallback if file missing */
+  figure.shot img:not([src]),
+  figure.shot img[src=""] {
+    min-height: 240px;
+  }
+
+  /* ── CALLOUTS ── */
+  .callout {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 14px;
+    padding: 18px 20px;
+    margin: 24px 0;
+    border-radius: var(--radius);
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--ink-4);
+    align-items: start;
+  }
+  .callout-icon {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--paper-2);
+    color: var(--ink-3);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .callout-icon svg { width: 16px; height: 16px; }
+  .callout-body { min-width: 0; }
+  .callout-title {
+    font-weight: 600;
+    color: var(--ink);
+    font-size: 14px;
+    margin-bottom: 4px;
+    letter-spacing: -0.005em;
+  }
+  .callout-body p { font-size: 14.5px; line-height: 1.6; color: var(--ink-2); margin: 0; }
+  .callout-body p + p { margin-top: 6px; }
+
+  .callout.tip   { border-left-color: var(--brand); background: var(--brand-soft); }
+  .callout.tip .callout-icon { background: rgba(245,181,38,0.22); color: var(--brand-ink); }
+  .callout.info  { border-left-color: var(--info); background: var(--info-soft); }
+  .callout.info .callout-icon { background: rgba(31,95,168,0.12); color: var(--info); }
+  .callout.good  { border-left-color: var(--pos); background: var(--pos-soft); }
+  .callout.good .callout-icon { background: rgba(30,126,80,0.12); color: var(--pos); }
+  .callout.warn  { border-left-color: #D49A1A; background: var(--warn-soft); }
+  .callout.warn .callout-icon { background: rgba(212,154,26,0.18); color: var(--warn-ink); }
+  .callout.note  { border-left-color: var(--violet); background: var(--violet-soft); }
+  .callout.note .callout-icon { background: rgba(110,74,177,0.12); color: var(--violet); }
+
+  /* ── KEY QUESTIONS GRID (intro) ── */
+  .qgrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    margin: 24px 0;
+    overflow: hidden;
+  }
+  .qcell {
+    background: var(--paper);
+    padding: 22px 22px;
+    transition: background .15s;
+  }
+  .qcell:hover { background: #FCFAF4; }
+  .qcell-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--brand-ink);
+    letter-spacing: 0.06em;
+    margin-bottom: 10px;
+  }
+  .qcell h5 {
+    font-family: 'IBM Plex Serif', serif;
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 6px;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  .qcell p { font-size: 14px; color: var(--ink-3); line-height: 1.55; margin: 0; }
+
+  /* ── TAG CHIPS ── */
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 18px 0 4px;
+  }
+  .tag-chip {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 100px;
+    padding: 4px 12px;
+    color: var(--ink-2);
+  }
+  .tag-chip .dot {
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--ink-5);
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .tag-chip[data-kind="pos"] .dot { background: var(--pos); }
+  .tag-chip[data-kind="neg"] .dot { background: var(--neg); }
+  .tag-chip[data-kind="warn"] .dot { background: #D49A1A; }
+  .tag-chip[data-kind="info"] .dot { background: var(--info); }
+  .tag-chip[data-kind="brand"] .dot { background: var(--brand); }
+
+  /* ── COMPARE SPLIT ── */
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin: 24px 0;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--paper);
+    overflow: hidden;
+    position: relative;
+  }
+  .split::before {
+    content: 'vs.';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'IBM Plex Serif', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--ink-4);
+    background: var(--paper);
+    padding: 4px 10px;
+    border: 1px solid var(--rule);
+    border-radius: 100px;
+    z-index: 2;
+  }
+  .split-col {
+    padding: 24px 24px;
+    border-right: 1px solid var(--rule);
+  }
+  .split-col:last-child { border-right: none; }
+  .split-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-4);
+    margin-bottom: 8px;
+  }
+  .split-tag .swatch {
+    width: 8px; height: 8px;
+    border-radius: 2px;
+    background: var(--brand);
+  }
+  .split-col.right .split-tag .swatch { background: var(--info); }
+  .split-col h5 {
+    font-family: 'IBM Plex Serif', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 14px;
+    letter-spacing: -0.01em;
+  }
+  .split-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .split-col li {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ink-2);
+    display: grid;
+    grid-template-columns: 16px 1fr;
+    gap: 8px;
+    align-items: start;
+  }
+  .split-col li::before {
+    content: '';
+    width: 12px; height: 12px;
+    margin-top: 5px;
+    border-radius: 50%;
+    background: var(--brand-soft);
+    border: 2px solid var(--brand);
+    box-sizing: border-box;
+  }
+  .split-col.right li::before {
+    background: var(--info-soft);
+    border-color: var(--info);
+  }
+
+  /* ── FUNNEL DIAGRAM ── */
+  .funnel {
+    margin: 24px 0;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 8px;
+  }
+  .funnel-row {
+    display: grid;
+    grid-template-columns: 36px 1fr auto;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    transition: background .15s;
+  }
+  .funnel-row:hover { background: var(--paper-2); }
+  .funnel-step {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-4);
+    letter-spacing: 0.04em;
+    text-align: center;
+  }
+  .funnel-stage strong {
+    font-family: 'IBM Plex Serif', serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink);
+    display: block;
+    margin-bottom: 2px;
+    letter-spacing: -0.01em;
+  }
+  .funnel-stage span { font-size: 13.5px; color: var(--ink-3); }
+  .funnel-bar {
+    height: 8px;
+    border-radius: 4px;
+    background: var(--paper-2);
+    width: 140px;
+    overflow: hidden;
+  }
+  .funnel-bar-fill { height: 100%; border-radius: 4px; }
+  .funnel-link {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 14px;
+    padding: 0 16px;
+    align-items: center;
+    color: var(--ink-4);
+    font-size: 12.5px;
+  }
+  .funnel-link-line {
+    height: 18px;
+    border-left: 1.5px dashed var(--rule);
+    margin-left: 17px;
+    width: 0;
+  }
+  .funnel-link-meta {
+    display: flex;
+    gap: 14px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    align-items: center;
+  }
+  .funnel-link-meta .adv { color: var(--pos); }
+  .funnel-link-meta .drop { color: var(--neg); }
+  .funnel-link-meta .arrow { color: var(--ink-5); }
+
+  /* ── KPI GRID ── */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    margin: 24px 0;
+    overflow: hidden;
+  }
+  .kpi {
+    background: var(--paper);
+    padding: 22px 22px 20px;
+  }
+  .kpi-label {
+    font-size: 11.5px;
+    color: var(--ink-4);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+  .kpi-value {
+    font-family: 'IBM Plex Serif', serif;
+    font-size: 36px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  .kpi-value .unit { font-size: 22px; color: var(--ink-3); margin-left: 2px; font-weight: 400; }
+  .kpi-trend {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .kpi-trend.up   { color: var(--pos); }
+  .kpi-trend.down { color: var(--neg); }
+  .kpi-trend.flat { color: var(--ink-4); }
+
+  /* ── DEFINITION TABLE ── */
+  .def-table {
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--paper);
+    margin: 22px 0;
+  }
+  .def-table table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .def-table thead th {
+    background: var(--paper-2);
+    text-align: left;
+    padding: 12px 18px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-4);
+    font-weight: 600;
+    border-bottom: 1px solid var(--rule);
+  }
+  .def-table tbody td {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--rule-soft);
+    color: var(--ink-2);
+    line-height: 1.55;
+    vertical-align: top;
+  }
+  .def-table tbody tr:last-child td { border-bottom: none; }
+  .def-table tbody tr:hover { background: #FCFAF4; }
+  .def-table tbody td:first-child {
+    font-weight: 500;
+    color: var(--ink);
+    white-space: nowrap;
+    width: 1%;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 9px;
+    border-radius: 100px;
+    font-size: 11.5px;
+    font-weight: 500;
+    font-family: 'IBM Plex Sans', sans-serif;
+    border: 1px solid;
+    white-space: nowrap;
+  }
+  .pill svg { width: 10px; height: 10px; }
+  .pill-pos  { background: var(--pos-soft); color: var(--pos); border-color: var(--pos-line); }
+  .pill-neg  { background: var(--neg-soft); color: var(--neg); border-color: var(--neg-line); }
+  .pill-info { background: var(--info-soft); color: var(--info); border-color: var(--info-line); }
+
+  /* ── STEPS ── */
+  .steps {
+    counter-reset: step;
+    margin: 24px 0;
+    border-left: 2px solid var(--rule);
+    padding-left: 0;
+    list-style: none;
+  }
+  .steps li {
+    counter-increment: step;
+    position: relative;
+    padding: 0 0 20px 32px;
+  }
+  .steps li:last-child { padding-bottom: 0; }
+  .steps li::before {
+    content: counter(step, decimal-leading-zero);
+    position: absolute;
+    left: -16px;
+    top: 0;
+    width: 30px;
+    height: 30px;
+    background: var(--paper);
+    border: 1.5px solid var(--brand);
+    color: var(--brand-ink);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 600;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .steps li h5 {
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+    line-height: 1.4;
+  }
+  .steps li p {
+    font-size: 14px;
+    color: var(--ink-3);
+    margin: 0;
+    line-height: 1.55;
+  }
+  .steps li code {
+    font-size: 12.5px;
+  }
+
+  /* ── DRILL-DOWN HIGHLIGHT (Motivos de Transbordo) ── */
+  .drill {
+    margin: 28px 0;
+    background: linear-gradient(180deg, var(--brand-soft) 0%, #FFFCEF 100%);
+    border: 1px solid var(--brand-line);
+    border-radius: var(--radius-lg);
+    padding: 28px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .drill::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(245,181,38,0.18) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .drill-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--paper);
+    border: 1px solid var(--brand-line);
+    color: var(--brand-ink);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 100px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 14px;
+  }
+  .drill h4 {
+    font-family: 'IBM Plex Serif', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.25;
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+    text-transform: none;
+  }
+  .drill p {
+    font-size: 15px;
+    color: var(--ink-2);
+    line-height: 1.6;
+    max-width: 580px;
+    margin-bottom: 0;
+  }
+  .drill-flow {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr;
+    gap: 12px;
+    margin-top: 22px;
+    align-items: center;
+  }
+  .drill-flow-step {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+  .drill-flow-step .k {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    color: var(--brand-ink);
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+  }
+  .drill-flow-step .v {
+    font-weight: 600;
+    color: var(--ink);
+    font-size: 13.5px;
+  }
+  .drill-flow-arrow {
+    color: var(--brand);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 16px;
+  }
+
+  /* ── SOURCE COMPARE TABLE (Dashboard vs Agente) ── */
+  .source-compare {
+    margin: 28px 0;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--paper);
+  }
+  .source-compare-head {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    background: var(--paper-2);
+    border-bottom: 1px solid var(--rule);
+  }
+  .source-compare-head > div {
+    padding: 16px 20px;
+    border-right: 1px solid var(--rule);
+  }
+  .source-compare-head > div:last-child { border-right: none; }
+  .source-compare-head .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-4);
+    margin-bottom: 4px;
+  }
+  .source-compare-head h6 {
+    font-family: 'IBM Plex Serif', serif;
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .source-compare-head .col-a h6::before {
+    content: '';
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 2px;
+    background: var(--brand);
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+  .source-compare-head .col-b h6::before {
+    content: '';
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 2px;
+    background: var(--info);
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+  .source-compare-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .source-compare-row:last-child { border-bottom: none; }
+  .source-compare-row > div {
+    padding: 14px 20px;
+    border-right: 1px solid var(--rule-soft);
+    font-size: 13.5px;
+    color: var(--ink-2);
+    display: flex;
+    align-items: center;
+  }
+  .source-compare-row > div:last-child { border-right: none; }
+  .source-compare-row > div:first-child {
+    font-weight: 500;
+    color: var(--ink);
+    background: #FCFAF4;
+  }
+  .source-compare-row:hover > div { background: #FFFDF6; }
+  .source-compare-row:hover > div:first-child { background: var(--brand-soft); }
+
+  /* ── WHEN-TO-USE CARDS ── */
+  .when-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .when-card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 22px 22px;
+    border-top: 3px solid;
+  }
+  .when-card.dash { border-top-color: var(--brand); }
+  .when-card.agent { border-top-color: var(--info); }
+  .when-card .when-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+  .when-card.dash .when-tag { color: var(--brand-ink); }
+  .when-card.agent .when-tag { color: var(--info); }
+  .when-card h5 {
+    font-family: 'IBM Plex Serif', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+  .when-card p { font-size: 14px; color: var(--ink-3); line-height: 1.55; margin: 0; }
+
+  /* ── BEST PRACTICES ── */
+  .practices {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+  .practice {
+    background: var(--paper);
+    padding: 22px;
+  }
+  .practice-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--brand-ink);
+    letter-spacing: 0.06em;
+    margin-bottom: 8px;
+  }
+  .practice h5 {
+    font-family: 'IBM Plex Serif', serif;
+    font-size: 16.5px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+  }
+  .practice p { font-size: 13.5px; color: var(--ink-3); line-height: 1.55; margin: 0; }
+
+  /* ── FIELD LIST (panel content) ── */
+  .field-list {
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--paper);
+    margin: 18px 0;
+  }
+  .field-list .field {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 16px;
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--rule-soft);
+    font-size: 14px;
+    align-items: baseline;
+  }
+  .field-list .field:last-child { border-bottom: none; }
+  .field-list .field-k {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-4);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .field-list .field-v { color: var(--ink-2); }
+
+  /* ── LEGEND inline (cascade chips) ── */
+  .cascade-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 18px 0;
+    padding: 16px 18px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+  }
+  .cascade-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--ink-2);
+    line-height: 1.4;
+    flex: 1;
+    min-width: 200px;
+  }
+  .cascade-legend-item .icon {
+    width: 24px; height: 24px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .cascade-legend-item .icon.up   { background: var(--pos-soft); color: var(--pos); }
+  .cascade-legend-item .icon.down { background: var(--neg-soft); color: var(--neg); }
+  .cascade-legend-item .icon.dir  { background: var(--info-soft); color: var(--info); }
+
+  /* ── SUMMARY CARD (final) ── */
+  .summary {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    padding: 36px 36px;
+    margin: 64px 0 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+  .summary-badge {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--brand-soft);
+    border: 1px solid var(--brand-line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .summary-badge img { width: 36px; height: 36px; }
+  .summary h4 {
+    font-family: 'IBM Plex Serif', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  .summary p {
+    color: var(--ink-2);
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+  .summary p:last-child { margin-bottom: 0; }
+
+  /* ── FOOTER ── */
+  footer.page-footer {
+    margin-top: 80px;
+    padding: 32px 0 0;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--ink-4);
+  }
+  footer.page-footer strong { color: var(--ink-2); font-weight: 600; }
+
+  /* ── MOBILE NAV TOGGLE ── */
+  .mobile-bar {
+    display: none;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--bg);
+    border-bottom: 1px solid var(--rule);
+    padding: 14px 20px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .mobile-bar .brand-mini {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'IBM Plex Serif', serif;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .mobile-bar .brand-mini img { width: 24px; height: 24px; border-radius: 50%; }
+  .mobile-toggle {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 12px;
+    color: var(--ink-2);
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .mobile-toggle svg { width: 14px; height: 14px; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1080px) {
+    .content { padding: 0 40px 100px; }
+  }
+  @media (max-width: 880px) {
+    .shell { grid-template-columns: 1fr; }
+    .sidebar {
+      position: fixed;
+      top: 0; left: 0;
+      z-index: 100;
+      width: 280px;
+      height: 100vh;
+      transform: translateX(-100%);
+      transition: transform .25s ease;
+      box-shadow: 0 0 40px rgba(0,0,0,0.08);
+    }
+    .sidebar.open { transform: translateX(0); }
+    .mobile-bar { display: flex; }
+    .content { padding: 0 24px 80px; }
+    .hero { padding-top: 36px; }
+    .hero h1 { font-size: 36px; }
+    .hero-lede { font-size: 17px; }
+    h2.section-title { font-size: 28px; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .qgrid { grid-template-columns: 1fr; }
+    .split { grid-template-columns: 1fr; }
+    .split::before { display: none; }
+    .split-col { border-right: none; border-bottom: 1px solid var(--rule); }
+    .split-col:last-child { border-bottom: none; }
+    .when-grid { grid-template-columns: 1fr; }
+    .practices { grid-template-columns: 1fr; }
+    .source-compare-head, .source-compare-row { grid-template-columns: 1fr; }
+    .source-compare-head > div, .source-compare-row > div {
+      border-right: none;
+      border-bottom: 1px solid var(--rule-soft);
+    }
+    .source-compare-row > div:last-child { border-bottom: none; }
+    .summary { grid-template-columns: 1fr; padding: 24px; }
+    .drill-flow { grid-template-columns: 1fr; }
+    .drill-flow-arrow { transform: rotate(90deg); justify-self: center; }
+    .funnel-row { grid-template-columns: 28px 1fr; }
+    .funnel-bar { display: none; }
+    .field-list .field { grid-template-columns: 1fr; gap: 2px; }
+  }
+  @media (max-width: 540px) {
+    .hero h1 { font-size: 30px; }
+    .kpi-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── BACKDROP for mobile sidebar ── */
+  .backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(20,18,12,0.4);
+    z-index: 90;
+  }
+  .backdrop.show { display: block; }
+
+  /* ─────────── PRINT STYLES ─────────── */
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 16mm 14mm;
+    }
+    html, body {
+      background: #FFFFFF !important;
+      color: #1B1A17 !important;
+      font-size: 11pt;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .mobile-bar, .backdrop, .sidebar { display: none !important; }
+    .shell {
+      display: block !important;
+      max-width: none !important;
+    }
+    .content {
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    .content-inner {
+      max-width: none !important;
+      margin: 0 !important;
+    }
+    a { color: inherit !important; text-decoration: none !important; }
+
+    /* Hero */
+    .hero {
+      padding: 0 0 24px !important;
+      margin-bottom: 28px !important;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+    .hero h1 { font-size: 32pt !important; line-height: 1.1; }
+    .hero-lede { font-size: 13pt !important; }
+    .hero-meta { margin-top: 18px !important; gap: 18px; font-size: 9pt !important; }
+
+    /* Section spacing & breaks */
+    section.doc-section {
+      margin-bottom: 32px !important;
+      break-before: page;
+      page-break-before: always;
+    }
+    section.doc-section:first-of-type {
+      break-before: auto;
+      page-break-before: avoid;
+    }
+    .section-head { margin-bottom: 18px !important; }
+    h2.section-title { font-size: 22pt !important; line-height: 1.15; }
+    h3.h3 { font-size: 14pt !important; margin: 22px 0 8px !important; }
+    h4.h4 { margin: 16px 0 6px !important; }
+    .lede-p { font-size: 12pt !important; }
+    .lede-p::first-letter {
+      font-size: 36pt !important;
+      padding: 4px 8px 0 0 !important;
+    }
+    .prose p { font-size: 11pt !important; line-height: 1.55; margin-bottom: 10px !important; }
+
+    /* Avoid breaking inside key blocks */
+    figure.shot,
+    .callout,
+    .qcell,
+    .funnel,
+    .funnel-row,
+    .funnel-link,
+    .kpi,
+    .drill,
+    .when-card,
+    .practice,
+    .source-compare-row,
+    .steps li,
+    .split-col,
+    .summary,
+    .def-table,
+    .field-list {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    /* Images: cap to one page max */
+    figure.shot {
+      margin: 16px 0 !important;
+      box-shadow: none !important;
+    }
+    figure.shot .shot-inner { padding: 10px !important; }
+    figure.shot img {
+      max-height: 220mm;
+      object-fit: contain;
+    }
+    figure.shot figcaption { font-size: 9pt !important; }
+
+    /* Grids — keep most as-is; ensure no overflow */
+    .qgrid, .practices, .when-grid, .kpi-grid {
+      break-inside: avoid;
+    }
+    .kpi-grid { grid-template-columns: repeat(4, 1fr) !important; }
+
+    /* Tables */
+    .def-table { box-shadow: none !important; }
+    .def-table table { font-size: 10pt !important; }
+    .def-table tbody tr { break-inside: avoid; }
+
+    /* Source compare */
+    .source-compare-head, .source-compare-row {
+      grid-template-columns: 1.2fr 1fr 1fr !important;
+    }
+    .source-compare-row > div { font-size: 10pt !important; padding: 10px 14px !important; }
+    .source-compare-head h6 { font-size: 11pt !important; }
+
+    /* Steps */
+    .steps li { padding-bottom: 14px !important; }
+
+    /* Summary */
+    .summary { margin-top: 32px !important; padding: 20px !important; }
+
+    /* Footer */
+    footer.page-footer {
+      margin-top: 24px !important;
+      padding-top: 16px !important;
+      font-size: 9pt !important;
+    }
+
+    /* Drill block keep tight */
+    .drill { padding: 18px !important; }
+    .drill::before { display: none !important; }
+    .drill-flow { gap: 8px !important; }
+  }
+
+</style>
+</head>
+<body>
+
+<template id="__bundler_thumbnail" data-bg-color="#FAF8F3">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#FAF8F3"/>
+    <circle cx="600" cy="340" r="160" fill="#F5B526"/>
+    <path d="M540 230 L540 450 Q540 470 560 470 L640 470 Q700 470 700 410 L700 380 Q700 320 640 320 L580 320" stroke="#FFFFFF" stroke-width="34" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="640" cy="395" r="22" fill="#FFFFFF"/>
+    <text x="600" y="600" font-family="serif" font-size="56" font-weight="500" fill="#1B1A17" text-anchor="middle">Tags &amp; Funil</text>
+    <text x="600" y="650" font-family="sans-serif" font-size="24" fill="#807B6F" text-anchor="middle" letter-spacing="2">GUIA · TORRE DE CONTROLE</text>
+  </svg>
+</template>
+
+<!-- ─────────── MOBILE NAV BAR ─────────── -->
+<div class="mobile-bar">
+  <div class="brand-mini">
+    <img src="assets/blips-logo.png" alt="" />
+    <span>Guia · Tags e Funil</span>
+  </div>
+  <button class="mobile-toggle" id="mobileToggle">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    Sumário
+  </button>
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+
+<div class="shell">
+
+  <!-- ─────────── SIDEBAR ─────────── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <img src="assets/blips-logo.png" alt="Blips" class="brand-logo" />
+      <div>
+        <div class="brand-name">Blips · Torre de Controle</div>
+        <div class="brand-sub">Guia do produto</div>
+      </div>
+    </div>
+
+    <nav>
+      <div class="toc-title">Nesta página</div>
+      <ol class="toc-list">
+        <li><a href="#introducao">Introdução ao sistema</a></li>
+        <li><a href="#o-que-sao-tags">O que são tags</a></li>
+        <li><a href="#relacao-funil">Tags, funil e atendimento</a></li>
+        <li><a href="#onde-visualizar">Onde visualizar no sistema</a></li>
+        <li><a href="#dashboard-performance">Dashboard › Performance da IA</a></li>
+        <li><a href="#motivos-transbordo">Motivos de transbordo</a></li>
+        <li><a href="#metricas-funil">Métricas do funil</a></li>
+        <li><a href="#agente-ia-metricas">Agente IA › Métricas</a></li>
+        <li><a href="#diferencas">Diferenças entre as áreas</a></li>
+        <li><a href="#exemplos">Exemplos práticos</a></li>
+        <li><a href="#boas-praticas">Boas práticas</a></li>
+      </ol>
+    </nav>
+
+    <div class="sidebar-footer">
+      <strong>Última revisão</strong><br/>
+      Versão 2.0 · 2026<br/>
+      Para uso interno e clientes Blips.
+    </div>
+  </aside>
+
+  <!-- ─────────── CONTENT ─────────── -->
+  <div class="content">
+    <div class="content-inner">
+
+      <!-- ─────────── HERO ─────────── -->
+      <header class="hero">
+        <div class="hero-eyebrow">Documentação · Torre de Controle</div>
+        <h1>Tags e Funil de <em>Atendimento da IA</em></h1>
+        <p class="hero-lede">Como ler, interpretar e usar as métricas de tags e do funil de atendimento para entender o desempenho do agente de IA — e melhorá-lo de forma contínua.</p>
+
+        <div class="hero-meta">
+          <div><span class="k">Audiência</span><span class="v">Gestores e analistas</span></div>
+          <div><span class="k">Tempo de leitura</span><span class="v">12 min</span></div>
+          <div><span class="k">Versão</span><span class="v">2.0 · Abr 2026</span></div>
+          <div><span class="k">Produto</span><span class="v">Torre de Controle</span></div>
+        </div>
+      </header>
+
+      <!-- ─────────── 01 INTRODUÇÃO ─────────── -->
+      <section class="doc-section prose" id="introducao">
+        <div class="section-head">
+          <div class="section-num">01 · Introdução</div>
+          <h2 class="section-title">Introdução ao sistema de tags e funil</h2>
+        </div>
+
+        <p class="lede-p">A Torre de Controle conta com um agente de cobrança baseado em IA que conduz atendimentos automatizados via WhatsApp. Durante cada conversa, o agente registra <strong>tags</strong> — anotações que descrevem o que aconteceu naquele contato — e posiciona a conversa em um <strong>estágio do funil</strong>, indicando o nível de progresso da negociação.</p>
+
+        <p>Essas duas informações, em conjunto, alimentam os painéis analíticos do produto e ajudam a responder perguntas operacionais e estratégicas:</p>
+
+        <div class="qgrid">
+          <div class="qcell">
+            <div class="qcell-num">Q.01</div>
+            <h5>O funil está funcionando?</h5>
+            <p>Quantas conversas evoluem de um estágio para o próximo? Em qual ponto as pessoas param?</p>
+          </div>
+          <div class="qcell">
+            <div class="qcell-num">Q.02</div>
+            <h5>O que os clientes estão dizendo?</h5>
+            <p>Que situações aparecem com mais frequência? Quantos pediram boleto? Quantos contestaram a dívida?</p>
+          </div>
+          <div class="qcell">
+            <div class="qcell-num">Q.03</div>
+            <h5>Por que a IA transferiu para humano?</h5>
+            <p>Quais motivos geraram mais transbordos? Onde é possível reduzir?</p>
+          </div>
+          <div class="qcell">
+            <div class="qcell-num">Q.04</div>
+            <h5>A operação está melhorando?</h5>
+            <p>As tags de intenção de pagamento cresceram no período? A taxa de retenção subiu?</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─────────── 02 O QUE SÃO TAGS ─────────── -->
+      <section class="doc-section prose" id="o-que-sao-tags">
+        <div class="section-head">
+          <div class="section-num">02 · Conceito</div>
+          <h2 class="section-title">O que são tags e como elas ajudam na análise</h2>
+        </div>
+
+        <p class="lede-p">Uma <strong>tag</strong> é uma etiqueta aplicada pelo agente de IA ao perfil do contato durante a conversa. Em uma palavra ou frase curta, ela registra o que foi identificado naquele atendimento.</p>
+
+        <div class="callout info">
+          <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+          <div class="callout-body">
+            <div class="callout-title">Analogia simples</div>
+            <p>Pense em tags como post-its colados na ficha do cliente: <em>"pediu boleto"</em>, <em>"prometeu pagar sexta"</em>, <em>"contestou a dívida"</em>. São anotações rápidas que preservam o contexto para uso futuro.</p>
+          </div>
+        </div>
+
+        <h3 class="h3">Exemplos de tags do sistema</h3>
+        <div class="tag-list">
+          <span class="tag-chip" data-kind="info"><span class="dot"></span>Encaminhado para humano</span>
+          <span class="tag-chip" data-kind="pos"><span class="dot"></span>Pagamento confirmado</span>
+          <span class="tag-chip"><span class="dot"></span>pediu_boleto</span>
+          <span class="tag-chip" data-kind="pos"><span class="dot"></span>Interesse em pagar</span>
+          <span class="tag-chip" data-kind="brand"><span class="dot"></span>Promessa de pagamento</span>
+          <span class="tag-chip" data-kind="warn"><span class="dot"></span>Cobrança indevida</span>
+          <span class="tag-chip" data-kind="neg"><span class="dot"></span>Ação judicial</span>
+          <span class="tag-chip" data-kind="brand"><span class="dot"></span>Negociação ativa</span>
+          <span class="tag-chip" data-kind="neg"><span class="dot"></span>disputa_divida</span>
+          <span class="tag-chip" data-kind="neg"><span class="dot"></span>Não perturbe</span>
+          <span class="tag-chip" data-kind="warn"><span class="dot"></span>Sem resolução</span>
+          <span class="tag-chip"><span class="dot"></span>Contato errado</span>
+        </div>
+
+        <h3 class="h3">Quem aplica as tags?</h3>
+        <p>O agente de IA aplica as tags <strong>automaticamente</strong> durante o atendimento, com base no que o cliente disse e no que aconteceu na conversa. O operador humano não precisa fazer isso manualmente — o sistema registra tudo sozinho.</p>
+
+        <h3 class="h3">Por que as tags importam?</h3>
+        <p>Sem as tags, restam apenas números: quantas conversas ocorreram, quantas resultaram em pagamento. Com elas, é possível entender o <em>porquê</em> por trás dos números — dos clientes que não pagaram, quantos disseram que iam pagar mas não pagaram? Quantos estavam contestando a dívida? Quantos pediram um canal diferente?</p>
+      </section>
+
+      <!-- ─────────── 03 RELAÇÃO FUNIL ─────────── -->
+      <section class="doc-section prose" id="relacao-funil">
+        <div class="section-head">
+          <div class="section-num">03 · Relação</div>
+          <h2 class="section-title">A relação entre tags, funil e atendimento da IA</h2>
+        </div>
+
+        <p class="lede-p">Tags e funil são sistemas complementares. Juntos, formam uma visão completa: a tag descreve o conteúdo da conversa; o funil descreve onde aquela conversa chegou na jornada de negociação.</p>
+
+        <div class="split">
+          <div class="split-col left">
+            <div class="split-tag"><span class="swatch"></span>Tags</div>
+            <h5>O <em>quê</em> aconteceu</h5>
+            <ul>
+              <li>Registram situações específicas da conversa</li>
+              <li>Ficam associadas ao contato permanentemente</li>
+              <li>Permitem filtrar e segmentar contatos</li>
+              <li>Aparecem em rankings e análises de tendência</li>
+              <li>São orientadas ao conteúdo do atendimento</li>
+            </ul>
+          </div>
+          <div class="split-col right">
+            <div class="split-tag"><span class="swatch"></span>Funil</div>
+            <h5><em>Onde</em> a conversa chegou</h5>
+            <ul>
+              <li>Representa o estágio de progressão da negociação</li>
+              <li>Mostra onde as conversas avançaram ou pararam</li>
+              <li>Permite identificar gargalos no processo</li>
+              <li>É sequencial: cada estágio leva ao próximo</li>
+              <li>É orientado ao resultado do atendimento</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="h3">Como o funil funciona</h3>
+        <p>O funil representa a jornada que uma conversa percorre desde o primeiro contato até a resolução. Cada estágio tem um nome que indica o estado atual da negociação:</p>
+
+        <div class="funnel">
+          <div class="funnel-row">
+            <div class="funnel-step">01</div>
+            <div class="funnel-stage">
+              <strong>Contato Iniciado</strong>
+              <span>IA entrou em contato pela primeira vez</span>
+            </div>
+            <div class="funnel-bar"><div class="funnel-bar-fill" style="width:100%; background:#EAB308"></div></div>
+          </div>
+          <div class="funnel-link">
+            <div class="funnel-link-line"></div>
+            <div class="funnel-link-meta">
+              <span class="adv">↑ 75% avançaram</span>
+              <span class="arrow">·</span>
+              <span class="drop">↓ 25% pararam aqui</span>
+            </div>
+          </div>
+
+          <div class="funnel-row">
+            <div class="funnel-step">02</div>
+            <div class="funnel-stage">
+              <strong>Solicitou Pagamento</strong>
+              <span>Cliente recebeu a proposta de quitação</span>
+            </div>
+            <div class="funnel-bar"><div class="funnel-bar-fill" style="width:75%; background:#3B82F6"></div></div>
+          </div>
+          <div class="funnel-link">
+            <div class="funnel-link-line"></div>
+            <div class="funnel-link-meta"><span class="adv">↑ avançaram para negociação</span></div>
+          </div>
+
+          <div class="funnel-row">
+            <div class="funnel-step">03</div>
+            <div class="funnel-stage">
+              <strong>Pediu Renegociação</strong>
+              <span>Cliente solicitou condições diferentes</span>
+            </div>
+            <div class="funnel-bar"><div class="funnel-bar-fill" style="width:55%; background:#A855F7"></div></div>
+          </div>
+          <div class="funnel-link">
+            <div class="funnel-link-line"></div>
+            <div class="funnel-link-meta"><span class="adv">↑ comprometimento formal</span></div>
+          </div>
+
+          <div class="funnel-row">
+            <div class="funnel-step">04</div>
+            <div class="funnel-stage">
+              <strong>Promessa de Pagamento</strong>
+              <span>Cliente se comprometeu com data</span>
+            </div>
+            <div class="funnel-bar"><div class="funnel-bar-fill" style="width:40%; background:#22C55E"></div></div>
+          </div>
+          <div class="funnel-link">
+            <div class="funnel-link-line"></div>
+            <div class="funnel-link-meta"><span class="adv">↑ resolução financeira</span></div>
+          </div>
+
+          <div class="funnel-row">
+            <div class="funnel-step">05</div>
+            <div class="funnel-stage">
+              <strong>Acordo Fechado · Pagamento Confirmado</strong>
+              <span>Negociação concluída com sucesso</span>
+            </div>
+            <div class="funnel-bar"><div class="funnel-bar-fill" style="width:25%; background:#10B981"></div></div>
+          </div>
+          <div class="funnel-link">
+            <div class="funnel-link-line"></div>
+            <div class="funnel-link-meta"><span class="arrow">saída por transferência ou encerramento</span></div>
+          </div>
+
+          <div class="funnel-row">
+            <div class="funnel-step">06</div>
+            <div class="funnel-stage">
+              <strong>Transferiu para Humano</strong>
+              <span>IA encaminhou para atendimento humano</span>
+            </div>
+            <div class="funnel-bar"><div class="funnel-bar-fill" style="width:30%; background:#EF4444"></div></div>
+          </div>
+        </div>
+
+        <div class="callout tip">
+          <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M21 12c-1 0-3-1-3-3s2-3 3-3 3 1 3 3-2 3-3 3z" /><circle cx="12" cy="12" r="10"/></svg></div>
+          <div class="callout-body">
+            <div class="callout-title">Tags e funil se complementam</div>
+            <p>Um contato pode ter a tag <code>Promessa de pagamento</code> e estar no estágio <em>Pediu Renegociação</em> ao mesmo tempo. A tag descreve o que o cliente disse; o funil descreve onde a conversa chegou formalmente.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─────────── 04 ONDE VISUALIZAR ─────────── -->
+      <section class="doc-section prose" id="onde-visualizar">
+        <div class="section-head">
+          <div class="section-num">04 · Navegação</div>
+          <h2 class="section-title">Onde visualizar tags no sistema</h2>
+        </div>
+
+        <p class="lede-p">As métricas de tags e funil estão disponíveis em <strong>dois locais distintos</strong> do sistema, cada um com um foco diferente. Saber qual usar para cada pergunta é a chave para análises rápidas.</p>
+
+        <div class="when-grid">
+          <div class="when-card dash">
+            <div class="when-tag">A · Dashboard</div>
+            <h5>Performance da IA</h5>
+            <p>Visão executiva e operacional. Cobre o período global do dashboard (ex.: <em>últimos 30 dias</em>). Inclui funil completo, transbordos com drill-down e ranking de tags.</p>
+          </div>
+          <div class="when-card agent">
+            <div class="when-tag">B · Agente IA</div>
+            <h5>Métricas</h5>
+            <p>Análise focada no agente. Período e granularidade independentes. Inclui intents, sentimento e crescimento comparativo de tags entre períodos.</p>
+          </div>
+        </div>
+
+        <h3 class="h3">Como acessar — Dashboard › Performance da IA</h3>
+        <ol class="steps">
+          <li>
+            <h5>Clique em <em>Dashboard</em> no menu lateral esquerdo</h5>
+            <p>O Dashboard é a tela principal do sistema.</p>
+          </li>
+          <li>
+            <h5>Selecione o período desejado no filtro superior</h5>
+            <p>Exemplo: <code>15/02 – 29/04</code>. Esse período afeta todos os gráficos da aba.</p>
+          </li>
+          <li>
+            <h5>Clique na aba <em>Performance da IA</em> na barra de tabs</h5>
+            <p>As tabs disponíveis são: Visão Executiva, Atributos, Eficiência Operacional, Performance de Cobranças e <strong>Performance da IA</strong>.</p>
+          </li>
+        </ol>
+
+        <h3 class="h3">Como acessar — Agente IA › Métricas</h3>
+        <ol class="steps">
+          <li>
+            <h5>Clique em <em>Agente IA</em> no menu lateral esquerdo</h5>
+            <p>Esse item abre a configuração e o monitoramento do agente.</p>
+          </li>
+          <li>
+            <h5>Clique na aba <em>Métricas</em> na barra de tabs interna</h5>
+            <p>As tabs incluem Versões, Personalidade, Diretrizes, Regras, Prompts, Funil, Playground, Conversas, Conhecimento e <strong>Métricas</strong>.</p>
+          </li>
+          <li>
+            <h5>Ajuste o período com os botões no topo da seção</h5>
+            <p>Opções: <code>7d</code>, <code>30d</code>, <code>90d</code>, <em>Este mês</em>, <em>Custom</em>.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ─────────── 05 DASHBOARD PERFORMANCE ─────────── -->
+      <section class="doc-section prose" id="dashboard-performance">
+        <div class="section-head">
+          <div class="section-num">05 · Dashboard</div>
+          <h2 class="section-title">Dashboard › Performance da IA</h2>
+        </div>
+
+        <p class="lede-p">Esta é a tela principal de monitoramento da performance do agente. Ela traz uma visão consolidada do período selecionado e é o ponto de partida para análises executivas e operacionais.</p>
+
+        <figure class="shot">
+          <div class="shot-inner">
+            <img src="torre_imagens/dashboard_performance_da_ia.png" alt="Dashboard Performance da IA" />
+          </div>
+          <figcaption>Tela completa do Dashboard › Performance da IA com KPIs, gráfico de evolução do funil e tabela de motivos de transbordo.</figcaption>
+        </figure>
+
+        <h3 class="h3">Os 4 KPIs principais</h3>
+        <p>Na parte superior da tela, quatro indicadores resumem a performance do período:</p>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-label">Atendimentos Iniciados</div>
+            <div class="kpi-value">998</div>
+            <span class="kpi-trend up">▲ 12% vs. período anterior</span>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Taxa de Retenção</div>
+            <div class="kpi-value">63,7<span class="unit">%</span></div>
+            <span class="kpi-trend up">▲ 4,2 pp</span>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Promessas pela IA</div>
+            <div class="kpi-value">0</div>
+            <span class="kpi-trend flat">— sem variação</span>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Transbordos</div>
+            <div class="kpi-value">382</div>
+            <span class="kpi-trend down">▼ 8% vs. período anterior</span>
+          </div>
+        </div>
+
+        <div class="def-table">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:200px">Indicador</th>
+                <th>O que significa</th>
+                <th>O que monitorar</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Atendimentos Iniciados</td>
+                <td>Total de conversas que a IA abriu no período.</td>
+                <td>Volume total da operação. Comparar com períodos anteriores para ver crescimento.</td>
+              </tr>
+              <tr>
+                <td>Taxa de Retenção</td>
+                <td>Percentual de conversas resolvidas sem precisar de um humano.</td>
+                <td>Quanto maior, mais eficiente a IA. Abaixo de 50% pode indicar problemas no fluxo.</td>
+              </tr>
+              <tr>
+                <td>Promessas pela IA</td>
+                <td>Acordos de pagamento fechados automaticamente.</td>
+                <td>Mede o impacto financeiro direto do agente. Crescimento indica maturidade da IA.</td>
+              </tr>
+              <tr>
+                <td>Transbordos</td>
+                <td>Conversas transferidas para atendimento humano.</td>
+                <td>Monitorar tendência. Picos podem indicar problemas no script ou situações incomuns.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="h3">Evolução do Funil IA</h3>
+        <p>O gráfico de área colorido abaixo dos KPIs mostra como a distribuição de conversas pelos estágios do funil evoluiu ao longo do tempo. Cada cor representa um estágio diferente.</p>
+
+        <div class="callout info">
+          <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-5"/></svg></div>
+          <div class="callout-body">
+            <div class="callout-title">Como ler o gráfico de evolução</div>
+            <p>O eixo horizontal representa o tempo (datas) e o vertical, o volume de conversas. Quando uma cor aumenta, mais conversas chegaram àquele estágio no período. Picos em vermelho (Transferiu p/ Humano) indicam dias com alto volume de transbordos.</p>
+          </div>
+        </div>
+
+        <p>A legenda na base do gráfico identifica cada cor. Passe o mouse sobre uma data específica para ver os valores exatos de cada estágio.</p>
+
+        <h3 class="h3">Tags de conversa — Ranking e Evolução</h3>
+        <p>Mais abaixo na mesma tela (após Motivos de Transbordo e Métricas do Funil), encontra-se a seção <strong>Tags de conversa</strong>, com dois componentes visuais:</p>
+
+        <figure class="shot">
+          <div class="shot-inner">
+            <img src="torre_imagens/tags_de_conversa_ranking.png" alt="Tags de conversa: ranking e evolução" />
+          </div>
+          <figcaption>Seção <em>Tags de conversa</em> com o ranking das 10 tags mais frequentes (à esquerda) e a evolução das 5 principais ao longo do tempo (à direita).</figcaption>
+        </figure>
+
+        <div class="split">
+          <div class="split-col left">
+            <div class="split-tag"><span class="swatch"></span>Visualização A</div>
+            <h5>Ranking de tags (Top 10)</h5>
+            <ul>
+              <li>Barras horizontais com a contagem de cada tag</li>
+              <li>Ordenado da mais frequente para a menos frequente</li>
+              <li>Mostra o nome da tag e o número absoluto</li>
+              <li>Permite identificar rapidamente os principais padrões</li>
+            </ul>
+          </div>
+          <div class="split-col right">
+            <div class="split-tag"><span class="swatch"></span>Visualização B</div>
+            <h5>Evolução por tag (Top 5)</h5>
+            <ul>
+              <li>Gráfico de linhas com as 5 tags mais frequentes</li>
+              <li>Mostra como cada tag evoluiu dia a dia</li>
+              <li>Ideal para identificar tendências e sazonalidades</li>
+              <li>Cada linha tem cor distinta com legenda</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout tip">
+          <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></div>
+          <div class="callout-body">
+            <div class="callout-title">Dica · Compare ranking com evolução</div>
+            <p>Use o ranking para entender o volume total. Use a evolução para ver se uma tag está crescendo ou diminuindo. Uma tag que aparece pouco no ranking, mas cresce rapidamente na evolução, merece atenção — pode ser um padrão emergente.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─────────── 06 MOTIVOS DE TRANSBORDO ─────────── -->
+      <section class="doc-section prose" id="motivos-transbordo">
+        <div class="section-head">
+          <div class="section-num">06 · Transbordos</div>
+          <h2 class="section-title">Motivos de transbordo e visualização de conversas</h2>
+        </div>
+
+        <p class="lede-p">A seção <strong>Motivos de Transbordo</strong> é uma das funcionalidades mais valiosas para gestores e analistas. Ela lista os principais motivos pelos quais o agente de IA transferiu o atendimento para um operador humano.</p>
+
+        <figure class="shot">
+          <div class="shot-inner">
+            <img src="torre_imagens/motivos_de_transbordo.png" alt="Tabela de motivos de transbordo" />
+          </div>
+          <figcaption>Tabela completa de motivos de transbordo, com ranking, quantidade e percentual. Cada linha é clicável.</figcaption>
+        </figure>
+
+        <h3 class="h3">Como ler a tabela</h3>
+        <div class="def-table">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:160px">Coluna</th>
+                <th>O que significa</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Motivo</td>
+                <td>O motivo pelo qual a IA transferiu a conversa. Pode ser algo que o cliente pediu ou uma situação que a IA identificou como fora do seu escopo.</td>
+              </tr>
+              <tr>
+                <td>Quantidade</td>
+                <td>Total de conversas transferidas por esse motivo no período selecionado.</td>
+              </tr>
+              <tr>
+                <td>%</td>
+                <td>Percentual desse motivo em relação ao total de transbordos. Soma 100% considerando todos os motivos.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout note">
+          <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg></div>
+          <div class="callout-body">
+            <div class="callout-title">Exemplo real</div>
+            <p>No período analisado, <strong>"Solicitou negociação manual"</strong> representou <strong>79,5% de todos os transbordos</strong> (232 de 292 conversas). Isso indica que a maioria das transferências ocorreu porque o cliente pediu explicitamente para falar com um humano para negociar — não por falha da IA.</p>
+          </div>
+        </div>
+
+        <!-- DRILL-DOWN HIGHLIGHT -->
+        <div class="drill">
+          <div class="drill-tag">★ Funcionalidade-chave · Drill-down</div>
+          <h4>Cada linha da tabela é clicável — você pode abrir as conversas que originaram aquele motivo.</h4>
+          <p>Ao clicar em um motivo, um painel lateral abre listando todas as conversas relacionadas. Daí, ao clicar em um contato, a conversa completa abre em um segundo painel — pronta para auditoria mensagem a mensagem.</p>
+
+          <div class="drill-flow">
+            <div class="drill-flow-step">
+              <div class="k">Passo 1</div>
+              <div class="v">Clique em um motivo</div>
+            </div>
+            <div class="drill-flow-arrow">→</div>
+            <div class="drill-flow-step">
+              <div class="k">Passo 2</div>
+              <div class="v">Painel lista as conversas</div>
+            </div>
+            <div class="drill-flow-arrow">→</div>
+            <div class="drill-flow-step">
+              <div class="k">Passo 3</div>
+              <div class="v">Abra a conversa completa</div>
+            </div>
+          </div>
+        </div>
+
+        <figure class="shot">
+          <div class="shot-inner">
+            <img src="torre_imagens/motivos_de_transbordo_ao_clicar.png" alt="Painel de conversas ao clicar em um motivo de transbordo" />
+          </div>
+          <figcaption>Painel lateral exibindo as 112 conversas encontradas para o motivo <em>Solicitou negociação manual</em>, com nome, telefone, documento e horário de cada contato.</figcaption>
+        </figure>
+
+        <h4 class="h4">O que o painel mostra</h4>
+        <div class="field-list">
+          <div class="field"><div class="field-k">Título</div><div class="field-v">O motivo clicado (ex.: <em>Solicitou negociação manual</em>)</div></div>
+          <div class="field"><div class="field-k">Contador</div><div class="field-v">Total de conversas encontradas (ex.: <em>112 conversas encontradas</em>)</div></div>
+          <div class="field"><div class="field-k">Nome</div><div class="field-v">Nome completo do contato</div></div>
+          <div class="field"><div class="field-k">Telefone</div><div class="field-v">Número de WhatsApp do contato</div></div>
+          <div class="field"><div class="field-k">CPF / CNPJ</div><div class="field-v">Documento do contato</div></div>
+          <div class="field"><div class="field-k">Data e hora</div><div class="field-v">Quando ocorreu o transbordo</div></div>
+        </div>
+
+        <h3 class="h3">Abrindo a conversa completa</h3>
+        <p>Ao clicar em um contato na lista, a conversa completa abre em um segundo painel — uma janela sobreposta ao painel lateral. É possível ler cada mensagem trocada entre o cliente e a IA, incluindo o momento exato em que a IA decidiu transferir para o atendimento humano.</p>
+
+        <figure class="shot">
+          <div class="shot-inner">
+            <img src="torre_imagens/motivos_de_transbordo_ao_clicar_parte_2.png" alt="Conversa completa com o cliente" />
+          </div>
+          <figcaption>Conversa completa de <em>Ivan Lima da Silva</em> mostrando as mensagens da IA, as respostas do cliente e o momento da transferência para atendimento humano.</figcaption>
+        </figure>
+
+        <div class="callout good">
+          <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+          <div class="callout-body">
+            <div class="callout-title">Por que isso é poderoso para auditoria</div>
+            <p>Você pode auditar exatamente <em>o que</em> foi dito antes da transferência. Isso responde: a IA errou? O cliente estava com uma situação incomum? O script precisa ser ajustado? É a ferramenta ideal para evoluir o agente de forma contínua.</p>
+          </div>
+        </div>
+
+        <h3 class="h3">Casos de uso típicos</h3>
+        <div class="qgrid">
+          <div class="qcell">
+            <div class="qcell-num">U.01</div>
+            <h5>Auditoria de qualidade</h5>
+            <p>Revise as conversas de um motivo específico para verificar se a IA se comportou corretamente.</p>
+          </div>
+          <div class="qcell">
+            <div class="qcell-num">U.02</div>
+            <h5>Melhoria do script</h5>
+            <p>Se muitos clientes pedem o mesmo, talvez a IA devesse oferecer aquilo automaticamente.</p>
+          </div>
+          <div class="qcell">
+            <div class="qcell-num">U.03</div>
+            <h5>Priorização humana</h5>
+            <p>A lista de contatos é insumo direto para o time humano saber quem contatar e com qual contexto.</p>
+          </div>
+          <div class="qcell">
+            <div class="qcell-num">U.04</div>
+            <h5>Redução de transbordos</h5>
+            <p>Identifique os motivos mais frequentes e treine a IA para resolver esses casos sem precisar transferir.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─────────── 07 MÉTRICAS DO FUNIL ─────────── -->
+      <section class="doc-section prose" id="metricas-funil">
+        <div class="section-head">
+          <div class="section-num">07 · Funil</div>
+          <h2 class="section-title">Métricas do funil — análise detalhada</h2>
+        </div>
+
+        <p class="lede-p">Abaixo da tabela de Motivos de Transbordo, a seção <strong>Métricas do Funil</strong> traz a análise mais aprofundada de como as conversas se distribuem e transitam entre os estágios. Possui seu próprio seletor de período, independente do período global do Dashboard.</p>
+
+        <h3 class="h3">Conversas por estágio — aba Histórico</h3>
+        <p>A aba <strong>Histórico</strong> mostra um gráfico de barras horizontais com o volume total de conversas que <em>passaram</em> por cada estágio durante o período. É a visão acumulada.</p>
+
+        <figure class="shot">
+          <div class="shot-inner">
+            <img src="torre_imagens/metricas do funil e drop-off-entre estagios.png" alt="Métricas do funil e drop-off entre estágios" />
+          </div>
+          <figcaption>Histórico de conversas por estágio (barras horizontais) e tabela de Drop-off entre estágios mostrando conversas, não avançaram e percentual de abandono.</figcaption>
+        </figure>
+
+        <div class="callout info">
+          <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div>
+          <div class="callout-body">
+            <div class="callout-title">Histórico vs. Estado atual</div>
+            <p><strong>Histórico:</strong> quantas conversas <em>já passaram</em> por cada estágio em algum momento do período. Uma conversa pode aparecer em múltiplos estágios.</p>
+            <p><strong>Estado atual:</strong> em qual estágio cada conversa está <em>agora</em>. A conversa conta apenas no estágio mais recente.</p>
+          </div>
+        </div>
+
+        <h3 class="h3">Drop-off entre estágios</h3>
+        <p>A tabela de <strong>Drop-off</strong> mostra com precisão o que acontece na transição entre cada par de estágios consecutivos:</p>
+
+        <div class="def-table">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:170px">Coluna</th>
+                <th>Significado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>De</td><td>Estágio de origem da transição.</td></tr>
+              <tr><td>Para</td><td>Próximo estágio esperado.</td></tr>
+              <tr><td>Conversas</td><td>Total de conversas que chegaram ao estágio "De".</td></tr>
+              <tr><td>Não avançaram</td><td>Quantas ficaram paradas nesse estágio (número absoluto).</td></tr>
+              <tr><td>Drop-off %</td><td>Percentual de abandono — conversas que não progrediram.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout warn">
+          <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+          <div class="callout-body">
+            <div class="callout-title">Atenção · Linhas destacadas em vermelho</div>
+            <p>Linhas com Drop-off muito alto (próximo de 100%) podem indicar gargalos críticos onde quase nenhuma conversa avança. Linhas marcadas com <em>"+ entradas diretas"</em> indicam que aquele estágio recebe mais conversas do que o anterior — comportamento normal quando clientes pulam etapas.</p>
+          </div>
+        </div>
+
+        <h3 class="h3">Aba Fluxo de Transições</h3>
+        <p>A aba <strong>Fluxo de Transições</strong> oferece a visualização mais completa do funil, combinando o diagrama em cascata com o gráfico de abandono.</p>
+
+        <figure class="shot">
+          <div class="shot-inner">
+            <img src="torre_imagens/fluxo_de_transicoes.png" alt="Fluxo de transições com cascata e drop-off" />
+          </div>
+          <figcaption>Aba <em>Fluxo de Transições</em> com o diagrama em cascata (esquerda), o gráfico de taxa de abandono por estágio (direita) e a tabela de drop-off completa abaixo.</figcaption>
+        </figure>
+
+        <h4 class="h4">Diagrama em cascata · lado esquerdo</h4>
+        <p>Cada estágio é um card com barra proporcional ao volume. Entre os estágios, o sistema exibe três indicadores visuais:</p>
+
+        <div class="cascade-legend">
+          <div class="cascade-legend-item">
+            <div class="icon up">▲</div>
+            <div><strong style="color:var(--ink)">Verde</strong> — percentual e número absoluto de conversas que <em>avançaram</em>.</div>
+          </div>
+          <div class="cascade-legend-item">
+            <div class="icon down">▼</div>
+            <div><strong style="color:var(--ink)">Vermelho</strong> — número e percentual de conversas que <em>abandonaram</em>.</div>
+          </div>
+          <div class="cascade-legend-item">
+            <div class="icon dir">→</div>
+            <div><strong style="color:var(--ink)">Azul</strong> — entradas diretas no próximo estágio (quando ele recebe mais conversas que o atual).</div>
+          </div>
+        </div>
+
+        <h4 class="h4">Taxa de abandono por estágio · lado direito</h4>
+        <p>Gráfico de barras horizontais mostrando o percentual de abandono em cada transição. Estágios com a barra mais longa têm mais dificuldade de avançar — são os gargalos do processo.</p>
+
+        <div class="callout tip">
+          <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+          <div class="callout-body">
+            <div class="callout-title">Clique em qualquer barra para ver detalhes</div>
+            <p>Ao clicar em um estágio (no diagrama ou no gráfico de barras), um painel lateral abre com métricas detalhadas: total de conversas, taxa de avanço, quantas não avançaram e a posição no funil.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─────────── 08 AGENTE IA MÉTRICAS ─────────── -->
+      <section class="doc-section prose" id="agente-ia-metricas">
+        <div class="section-head">
+          <div class="section-num">08 · Agente IA</div>
+          <h2 class="section-title">Agente IA › Métricas</h2>
+        </div>
+
+        <p class="lede-p">A área de Métricas dentro de <strong>Agente IA</strong> oferece uma visão focada no comportamento do agente, indo além do funil para incluir análises de linguagem, intenção e comparativo entre períodos.</p>
+
+        <figure class="shot">
+          <div class="shot-inner">
+            <img src="torre_imagens/agente_ia_metricas_conversas_por_dia.png" alt="Agente IA Métricas — conversas por dia" />
+          </div>
+          <figcaption>Tela principal de Métricas do Agente IA com KPIs, gráfico de conversas por dia, Top intents detectados, sentimento das mensagens e início da seção de Tags.</figcaption>
+        </figure>
+
+        <h3 class="h3">KPIs exclusivos desta área</h3>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-label">Conversas</div>
+            <div class="kpi-value">1.559</div>
+            <span class="kpi-trend up">▲ 18% vs. anterior</span>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Mensagens (turnos)</div>
+            <div class="kpi-value">5.000</div>
+            <span class="kpi-trend up">▲ 22%</span>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Intents detectados</div>
+            <div class="kpi-value">1.076</div>
+            <span class="kpi-trend up">▲ 9%</span>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Cobertura de sentimento</div>
+            <div class="kpi-value">13<span class="unit">%</span></div>
+            <span class="kpi-trend flat">— estável</span>
+          </div>
+        </div>
+
+        <div class="def-table">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:200px">KPI</th>
+                <th>O que mede</th>
+                <th>Como interpretar</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Conversas</td>
+                <td>Total de conversas únicas no período.</td>
+                <td>Volume base de atendimento. Comparar com períodos anteriores.</td>
+              </tr>
+              <tr>
+                <td>Mensagens</td>
+                <td>Total de turnos de mensagem (ida e volta).</td>
+                <td>Indica a profundidade das conversas. Muitas mensagens por conversa = atendimentos longos.</td>
+              </tr>
+              <tr>
+                <td>Intents detectados</td>
+                <td>Intenções identificadas, com X tipos distintos.</td>
+                <td>Mostra a variedade de situações que o agente consegue identificar.</td>
+              </tr>
+              <tr>
+                <td>Cobertura de sentimento</td>
+                <td>Percentual das mensagens que tiveram análise de sentimento.</td>
+                <td>Indica cobertura analítica. Mensagens curtas podem não ter sentimento detectável.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="h3">Conversas por dia</h3>
+        <p>Gráfico de linhas mostrando o volume diário de conversas ao longo do período. Útil para identificar dias de pico, quedas incomuns ou padrões semanais (por exemplo, menor volume em finais de semana).</p>
+
+        <h3 class="h3">Top intents detectados</h3>
+        <p>Barras horizontais com as intenções mais identificadas pelo agente — por exemplo: <em>Pedido de Comprovante</em>, <em>Estado de Compromisso</em>, <em>Recusa de Pagamento</em>, <em>Promessa de Pagamento</em>. Atenção: <em>intents</em> são classificações automáticas de linguagem; <em>tags</em> são anotações contextuais mais ricas — não confundir.</p>
+
+        <h3 class="h3">Sentimento das mensagens</h3>
+        <p>Gráfico de pizza com a distribuição de sentimento detectado: <span style="color:var(--ink-3)">Neutro (85%)</span>, <span style="color:var(--neg)">Negativo (7%)</span>, <span style="color:var(--pos)">Positivo (8%)</span>. Serve para entender o "clima" geral das interações.</p>
+
+        <h3 class="h3">Tags de conversa — Ranking e Crescimento por tag</h3>
+        <p>Na parte inferior da tela de Métricas está a seção de <strong>Tags de conversa</strong>. Ela inclui o mesmo <em>Ranking de tags</em> e <em>Evolução por tag</em> presentes no Dashboard, mas adiciona uma funcionalidade exclusiva:</p>
+
+        <figure class="shot">
+          <div class="shot-inner">
+            <img src="torre_imagens/métricas_ia_crescimento_por_tag.png" alt="Crescimento por tag no Agente IA Métricas" />
+          </div>
+          <figcaption>Tabela <em>Crescimento por tag</em> comparando o período anterior com o período atual e calculando a variação percentual. Tags com crescimento alto aparecem destacadas em verde ou vermelho.</figcaption>
+        </figure>
+
+        <h4 class="h4">Tabela de Crescimento por tag</h4>
+        <p>Esta tabela compara <strong>dois períodos consecutivos</strong> para cada tag, mostrando:</p>
+
+        <div class="def-table">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:170px">Coluna</th>
+                <th>Significado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Tag</td><td>Nome da tag registrada pelo agente.</td></tr>
+              <tr><td>Período anterior</td><td>Contagem dessa tag no período imediatamente antes do selecionado.</td></tr>
+              <tr><td>Período atual</td><td>Contagem dessa tag no período selecionado.</td></tr>
+              <tr><td>Variação</td><td>Crescimento ou queda percentual. <span class="pill pill-pos">Verde</span> cresceu · <span class="pill pill-neg">Vermelho</span> caiu · <em>—</em> sem dados anteriores.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout good">
+          <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+          <div class="callout-body">
+            <div class="callout-title">Variação de +1.800% — o que isso significa?</div>
+            <p>Quando uma tag tinha 1 ocorrência no período anterior e passou para 18, a variação é +1.700%. Esses valores muito altos costumam indicar tags raras que começaram a aparecer mais — ou o contrário. Olhe sempre os valores absolutos (Período anterior e atual) para ter o contexto correto.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─────────── 09 DIFERENÇAS ─────────── -->
+      <section class="doc-section prose" id="diferencas">
+        <div class="section-head">
+          <div class="section-num">09 · Comparação</div>
+          <h2 class="section-title">Diferenças entre Dashboard e Métricas do Agente IA</h2>
+        </div>
+
+        <p class="lede-p">As duas áreas compartilham informações de tags, mas têm propósitos e capacidades distintos. A tabela abaixo resume as diferenças práticas.</p>
+
+        <div class="source-compare">
+          <div class="source-compare-head">
+            <div><div class="tag">Característica</div><h6>Recurso</h6></div>
+            <div class="col-a"><div class="tag">Origem A</div><h6>Dashboard › Performance da IA</h6></div>
+            <div class="col-b"><div class="tag">Origem B</div><h6>Agente IA › Métricas</h6></div>
+          </div>
+
+          <div class="source-compare-row">
+            <div>Foco principal</div>
+            <div>Resultado operacional (KPIs, funil, transbordos)</div>
+            <div>Comportamento do agente (linguagem, intents, sentimento)</div>
+          </div>
+          <div class="source-compare-row">
+            <div>Período</div>
+            <div>Compartilha o período global do Dashboard</div>
+            <div>Período próprio e independente (7d, 30d, 90d…)</div>
+          </div>
+          <div class="source-compare-row">
+            <div>Tags · Ranking</div>
+            <div><span class="pill pill-pos">✓ Presente</span></div>
+            <div><span class="pill pill-pos">✓ Presente</span></div>
+          </div>
+          <div class="source-compare-row">
+            <div>Tags · Evolução por tag</div>
+            <div><span class="pill pill-pos">✓ Presente</span></div>
+            <div><span class="pill pill-pos">✓ Presente</span></div>
+          </div>
+          <div class="source-compare-row">
+            <div>Tags · Crescimento comparativo</div>
+            <div><span class="pill pill-neg">✗ Ausente</span></div>
+            <div><span class="pill pill-info">★ Exclusivo aqui</span></div>
+          </div>
+          <div class="source-compare-row">
+            <div>Motivos de transbordo</div>
+            <div><span class="pill pill-pos">✓ Com drill-down</span></div>
+            <div><span class="pill pill-neg">✗ Ausente</span></div>
+          </div>
+          <div class="source-compare-row">
+            <div>Funil completo (cascata + drop-off)</div>
+            <div><span class="pill pill-pos">✓ Presente</span></div>
+            <div><span class="pill pill-neg">✗ Ausente</span></div>
+          </div>
+          <div class="source-compare-row">
+            <div>Top intents detectados</div>
+            <div><span class="pill pill-neg">✗ Ausente</span></div>
+            <div><span class="pill pill-info">★ Exclusivo aqui</span></div>
+          </div>
+          <div class="source-compare-row">
+            <div>Sentimento das mensagens</div>
+            <div><span class="pill pill-neg">✗ Ausente</span></div>
+            <div><span class="pill pill-info">★ Exclusivo aqui</span></div>
+          </div>
+          <div class="source-compare-row">
+            <div>Conversas por dia</div>
+            <div><span class="pill pill-neg">✗ Ausente</span></div>
+            <div><span class="pill pill-info">★ Exclusivo aqui</span></div>
+          </div>
+          <div class="source-compare-row">
+            <div>Auditoria de conversa individual</div>
+            <div><span class="pill pill-pos">✓ Via transbordo</span></div>
+            <div><span class="pill pill-neg">✗ Ausente aqui</span></div>
+          </div>
+        </div>
+
+        <h3 class="h3">Quando usar cada área</h3>
+        <div class="when-grid">
+          <div class="when-card dash">
+            <div class="when-tag">Use o Dashboard quando…</div>
+            <h5>Você precisa de visão executiva</h5>
+            <p>Quer entender o funil completo, monitorar KPIs operacionais ou auditar conversas de transbordo específicas para evoluir o agente.</p>
+          </div>
+          <div class="when-card agent">
+            <div class="when-tag">Use Agente IA › Métricas quando…</div>
+            <h5>Você precisa comparar e investigar</h5>
+            <p>Quer comparar períodos, entender intents e sentimento ou analisar o crescimento e queda de tags específicas ao longo do tempo.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─────────── 10 EXEMPLOS PRÁTICOS ─────────── -->
+      <section class="doc-section prose" id="exemplos">
+        <div class="section-head">
+          <div class="section-num">10 · Prática</div>
+          <h2 class="section-title">Exemplos práticos de uso</h2>
+        </div>
+
+        <p class="lede-p">Três cenários típicos que mostram como combinar tags, funil e drill-down de transbordos para resolver problemas reais.</p>
+
+        <h3 class="h3">Exemplo 01 · Investigar por que os transbordos aumentaram</h3>
+        <ol class="steps">
+          <li><h5>Acesse <em>Dashboard › Performance da IA</em></h5><p>Selecione o período em que o aumento ocorreu.</p></li>
+          <li><h5>Verifique o KPI <em>Transbordos</em></h5><p>Compare com o período anterior para confirmar o aumento.</p></li>
+          <li><h5>Olhe a tabela <em>Motivos de Transbordo</em></h5><p>Identifique quais motivos cresceram. Um motivo novo no topo da lista é sinal de atenção.</p></li>
+          <li><h5>Clique no motivo suspeito</h5><p>Abra o painel de conversas e leia algumas para entender o padrão.</p></li>
+          <li><h5>Ajuste o script ou as regras do agente</h5><p>Com base no que você leu, trabalhe com a equipe de IA para resolver o problema.</p></li>
+        </ol>
+
+        <h3 class="h3">Exemplo 02 · Medir o impacto de uma melhoria no agente</h3>
+        <ol class="steps">
+          <li><h5>Acesse <em>Agente IA › Métricas</em></h5><p>Selecione um período de 30 dias após a mudança implementada.</p></li>
+          <li><h5>Consulte a tabela <em>Crescimento por tag</em></h5><p>Verifique se tags como "Pagamento confirmado" e "Promessa de pagamento" cresceram.</p></li>
+          <li><h5>Verifique se tags negativas diminuíram</h5><p>Tags como "Sem resolução", "Cobrança indevida" ou "Encaminhado para humano" devem ter caído.</p></li>
+          <li><h5>Volte ao Dashboard e compare o funil</h5><p>O drop-off nos estágios críticos diminuiu? Mais conversas chegam até <em>Pagamento Confirmado</em>?</p></li>
+        </ol>
+
+        <h3 class="h3">Exemplo 03 · Identificar um gargalo no funil</h3>
+        <ol class="steps">
+          <li><h5>Acesse <em>Dashboard › Performance da IA → Métricas do Funil</em></h5><p>Clique na aba <em>Fluxo de Transições</em>.</p></li>
+          <li><h5>Identifique o estágio com maior drop-off</h5><p>Procure pela barra vermelha mais longa no gráfico ou pela maior porcentagem na tabela.</p></li>
+          <li><h5>Clique no estágio para ver detalhes</h5><p>O painel lateral mostra o total de conversas, quantas avançaram e quantas ficaram paradas.</p></li>
+          <li><h5>Correlacione com as tags</h5><p>Verifique se as tags das conversas paradas têm padrão (por exemplo: muitos <code>pediu_parcelamento</code>, mas o agente não oferece parcelamento).</p></li>
+        </ol>
+      </section>
+
+      <!-- ─────────── 11 BOAS PRÁTICAS ─────────── -->
+      <section class="doc-section prose" id="boas-praticas">
+        <div class="section-head">
+          <div class="section-num">11 · Boas práticas</div>
+          <h2 class="section-title">Boas práticas para interpretar os dados</h2>
+        </div>
+
+        <p class="lede-p">Seis princípios para extrair conclusões confiáveis dos painéis de tags e funil — e evitar interpretações precipitadas.</p>
+
+        <div class="practices">
+          <div class="practice">
+            <div class="practice-num">01</div>
+            <h5>Compare períodos consistentes</h5>
+            <p>Prefira comparar semanas inteiras ou meses inteiros. Períodos parciais distorcem as médias.</p>
+          </div>
+          <div class="practice">
+            <div class="practice-num">02</div>
+            <h5>Volume antes de percentual</h5>
+            <p>Um drop-off de 100% pode ser apenas 1 conversa. Olhe sempre o número absoluto junto com o percentual.</p>
+          </div>
+          <div class="practice">
+            <div class="practice-num">03</div>
+            <h5>Considere a sazonalidade</h5>
+            <p>Finais de semana e feriados naturalmente têm menos atendimentos. Picos são esperados em início de mês.</p>
+          </div>
+          <div class="practice">
+            <div class="practice-num">04</div>
+            <h5>Tags novas precisam de contexto</h5>
+            <p>Uma tag que aparece pela primeira vez pode ser algo que sempre existiu e agora foi categorizada — não necessariamente um problema novo.</p>
+          </div>
+          <div class="practice">
+            <div class="practice-num">05</div>
+            <h5>Leia as conversas, não só os números</h5>
+            <p>Números dizem o quê. As conversas dizem o porquê. Sempre valide uma hipótese lendo exemplos reais.</p>
+          </div>
+          <div class="practice">
+            <div class="practice-num">06</div>
+            <h5>Entradas diretas não são abandono</h5>
+            <p>Quando um estágio tem "entradas diretas", clientes chegaram ali sem passar pelo anterior — é comportamento normal, não gargalo.</p>
+          </div>
+        </div>
+
+        <div class="callout warn">
+          <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></div>
+          <div class="callout-body">
+            <div class="callout-title">Atualização dos dados · materialized view</div>
+            <p>Algumas métricas agregadas são atualizadas a cada 30 minutos pelo sistema. Se você acabou de fazer uma alteração importante e não vê o reflexo nos dados, aguarde alguns minutos e atualize a página.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─────────── SUMMARY ─────────── -->
+      <div class="summary">
+        <div class="summary-badge">
+          <img src="assets/blips-logo.png" alt="" />
+        </div>
+        <div>
+          <h4>Resumo rápido</h4>
+          <p>O sistema de <strong>tags</strong> registra o que aconteceu em cada conversa. O <strong>funil</strong> mostra onde cada conversa chegou na jornada de negociação. Juntos, eles transformam milhares de atendimentos individuais em padrões acionáveis.</p>
+          <p>Use o <strong>Dashboard › Performance da IA</strong> para visão executiva, auditoria de transbordos e análise do funil. Use <strong>Agente IA › Métricas</strong> para comparativos entre períodos, intents e tendências de crescimento por tag.</p>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <div><strong>Blips · Torre de Controle</strong> — Guia do sistema de Tags e Funil de Atendimento da IA.</div>
+        <div>v2.0 · Abr 2026</div>
+      </footer>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  // ── Mobile sidebar toggle ──
+  const sidebar = document.getElementById('sidebar');
+  const backdrop = document.getElementById('backdrop');
+  const toggle = document.getElementById('mobileToggle');
+  toggle.addEventListener('click', () => {
+    sidebar.classList.add('open');
+    backdrop.classList.add('show');
+  });
+  backdrop.addEventListener('click', () => {
+    sidebar.classList.remove('open');
+    backdrop.classList.remove('show');
+  });
+  document.querySelectorAll('.toc-list a').forEach(a => {
+    a.addEventListener('click', () => {
+      sidebar.classList.remove('open');
+      backdrop.classList.remove('show');
+    });
+  });
+
+  // ── Scrollspy ──
+  const links = Array.from(document.querySelectorAll('.toc-list a'));
+  const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        links.forEach(a => {
+          a.classList.toggle('is-active', a.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+
+<script>
+  // Auto-print after fonts and images settle
+  (async () => {
+    try {
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+      const imgs = Array.from(document.images || []);
+      await Promise.all(imgs.map(img => {
+        if (img.complete) return Promise.resolve();
+        return new Promise(resolve => {
+          img.addEventListener('load', resolve, { once: true });
+          img.addEventListener('error', resolve, { once: true });
+        });
+      }));
+      await new Promise(r => setTimeout(r, 600));
+      window.print();
+    } catch (e) {
+      setTimeout(() => window.print(), 1000);
+    }
+  })();
+</script>
+
+</body>
+</html>

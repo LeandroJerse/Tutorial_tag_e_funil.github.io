@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guia: Tags e Funil de Atendimento — Torre de Controle</title>
+  <style>
+    :root {
+      --bg:          #0f1117;
+      --surface:     #1a1d27;
+      --surface2:    #22263a;
+      --border:      #2d3249;
+      --accent:      #6366f1;
+      --accent-soft: rgba(99,102,241,0.12);
+      --green:       #22c55e;
+      --green-soft:  rgba(34,197,94,0.10);
+      --red:         #ef4444;
+      --red-soft:    rgba(239,68,68,0.10);
+      --yellow:      #eab308;
+      --yellow-soft: rgba(234,179,8,0.10);
+      --blue:        #3b82f6;
+      --blue-soft:   rgba(59,130,246,0.10);
+      --text:        #e2e8f0;
+      --muted:       #8892a4;
+      --radius:      10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      background: linear-gradient(135deg, #1a1d27 0%, #0f1117 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 48px 0 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .header::before {
+      content: '';
+      position: absolute;
+      top: -60px; left: 50%;
+      transform: translateX(-50%);
+      width: 600px; height: 200px;
+      background: radial-gradient(ellipse, rgba(99,102,241,0.18) 0%, transparent 70%);
+    }
+    .header-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 100px;
+      margin-bottom: 16px;
+    }
+    .header h1 {
+      font-size: 36px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 10px;
+      position: relative;
+    }
+    .header p {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* ── NAV (TABLE OF CONTENTS) ── */
+    .toc-wrapper {
+      max-width: 900px;
+      margin: 36px auto;
+      padding: 0 24px;
+    }
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+    }
+    .toc h2 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .toc ol {
+      columns: 2;
+      column-gap: 32px;
+      list-style: none;
+      counter-reset: toc;
+    }
+    .toc ol li {
+      counter-increment: toc;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    .toc ol li::before {
+      content: counter(toc, decimal-leading-zero);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 22px;
+      padding-top: 3px;
+    }
+    .toc ol li a {
+      color: var(--text);
+      text-decoration: none;
+    }
+    .toc ol li a:hover { color: var(--accent); }
+
+    /* ── MAIN LAYOUT ── */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      margin-bottom: 64px;
+      scroll-margin-top: 24px;
+    }
+    .section-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    h2.section-title {
+      font-size: 26px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #fff;
+      margin: 28px 0 10px;
+    }
+    h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin: 22px 0 8px;
+    }
+    p { color: var(--text); margin-bottom: 14px; }
+    p:last-child { margin-bottom: 0; }
+
+    /* ── IMAGES ── */
+    .screenshot {
+      margin: 22px 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    }
+    .screenshot img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .screenshot-caption {
+      background: var(--surface2);
+      padding: 8px 14px;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── CALLOUTS ── */
+    .callout {
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin: 18px 0;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .callout-icon {
+      font-size: 18px;
+      line-height: 1.5;
+      flex-shrink: 0;
+    }
+    .callout p { margin: 0; font-size: 14px; }
+    .callout strong { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+    .callout.tip    { background: var(--accent-soft); border-left: 3px solid var(--accent); }
+    .callout.info   { background: var(--blue-soft);   border-left: 3px solid var(--blue); }
+    .callout.good   { background: var(--green-soft);  border-left: 3px solid var(--green); }
+    .callout.warn   { background: var(--yellow-soft); border-left: 3px solid var(--yellow); }
+
+    /* ── CARDS ── */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin: 18px 0;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .card-icon { font-size: 22px; margin-bottom: 8px; }
+    .card h5 { font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+    .card p  { font-size: 13px; color: var(--muted); }
+
+    /* ── KPI CARDS ── */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      text-align: center;
+    }
+    .kpi-value { font-size: 28px; font-weight: 700; color: #fff; }
+    .kpi-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    /* ── TAG CHIPS ── */
+    .tag-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 4px 12px;
+      font-size: 13px;
+      color: var(--text);
+      font-family: 'Courier New', monospace;
+    }
+
+    /* ── TABLE ── */
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin: 18px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    thead tr {
+      background: var(--surface2);
+      border-bottom: 1px solid var(--border);
+    }
+    thead th {
+      text-align: left;
+      padding: 10px 14px;
+      font-weight: 600;
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+    }
+    tbody tr:last-child { border-bottom: none; }
+    tbody td { padding: 10px 14px; color: var(--text); }
+    tbody tr:hover { background: var(--surface); }
+    .pill {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .pill-green  { background: var(--green-soft);  color: var(--green); }
+    .pill-red    { background: var(--red-soft);    color: var(--red); }
+    .pill-blue   { background: var(--blue-soft);   color: var(--blue); }
+    .pill-accent { background: var(--accent-soft); color: var(--accent); }
+    .pill-yellow { background: var(--yellow-soft); color: var(--yellow); }
+
+    /* ── COMPARE TABLE ── */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 18px 0;
+    }
+    .compare-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .compare-box h5 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .compare-box ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .compare-box ul li {
+      font-size: 13px;
+      color: var(--text);
+      display: flex;
+      gap: 8px;
+    }
+    .compare-box ul li::before {
+      flex-shrink: 0;
+    }
+    .compare-box.left ul li::before  { content: '✓'; color: var(--green); }
+    .compare-box.right ul li::before { content: '✓'; color: var(--blue); }
+
+    /* ── STEP LIST ── */
+    .steps { display: flex; flex-direction: column; gap: 16px; margin: 18px 0; }
+    .step {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .step-num {
+      width: 32px; height: 32px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 700; color: var(--accent);
+      flex-shrink: 0;
+    }
+    .step-body h5 { font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+    .step-body p  { font-size: 13px; color: var(--muted); }
+
+    /* ── DIVIDER ── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 48px 0;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    footer strong { color: var(--text); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .header h1 { font-size: 26px; }
+      .toc ol { columns: 1; }
+      .compare-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── FUNNEL DIAGRAM ── */
+    .funnel-diagram {
+      margin: 18px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .funnel-stage {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .funnel-connector {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 4px 18px;
+      font-size: 12px;
+    }
+    .funnel-arrow { color: var(--muted); font-size: 16px; margin-left: 8px; }
+    .adv { color: var(--green); }
+    .drop { color: var(--red); }
+    .dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ── HIGHLIGHT BOX ── */
+    .highlight-box {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin: 18px 0;
+    }
+    .highlight-box p { font-size: 14px; }
+    .highlight-box strong { color: #fff; }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════
+     HEADER
+════════════════════════════════════════════ -->
+<header class="header">
+  <div class="header-badge">Guia do Usuário · Torre de Controle</div>
+  <h1>Tags e Funil de Atendimento da IA</h1>
+  <p>Como entender, interpretar e usar as métricas de tags e funil para melhorar o atendimento automatizado.</p>
+</header>
+
+<!-- ════════════════════════════════════════════
+     TABLE OF CONTENTS
+════════════════════════════════════════════ -->
+<div class="toc-wrapper">
+  <nav class="toc">
+    <h2>Índice</h2>
+    <ol>
+      <li><a href="#introducao">Introdução ao sistema</a></li>
+      <li><a href="#o-que-sao-tags">O que são tags</a></li>
+      <li><a href="#relacao-funil">Tags, funil e atendimento</a></li>
+      <li><a href="#onde-visualizar">Onde visualizar no sistema</a></li>
+      <li><a href="#dashboard-performance">Dashboard › Performance da IA</a></li>
+      <li><a href="#motivos-transbordo">Motivos de transbordo</a></li>
+      <li><a href="#metricas-funil">Métricas do funil</a></li>
+      <li><a href="#agente-ia-metricas">Agente IA › Métricas</a></li>
+      <li><a href="#diferencas">Diferenças entre as duas áreas</a></li>
+      <li><a href="#exemplos">Exemplos práticos</a></li>
+      <li><a href="#boas-praticas">Boas práticas de análise</a></li>
+    </ol>
+  </nav>
+</div>
+
+<main>
+
+<!-- ════════════════════════════════════════════
+     1. INTRODUÇÃO
+════════════════════════════════════════════ -->
+<section id="introducao">
+  <span class="section-label">01 — Introdução</span>
+  <h2 class="section-title">Introdução ao sistema de tags e funil</h2>
+
+  <p>O Torre de Controle possui um agente de cobrança com inteligência artificial que realiza atendimentos automatizados via WhatsApp. Durante cada conversa, o agente registra <strong>tags</strong> — anotações que descrevem o que aconteceu naquele contato — e posiciona cada conversa em um <strong>estágio do funil</strong>, que representa o nível de progresso daquela negociação.</p>
+
+  <p>Essas informações alimentam dois painéis analíticos do sistema, que juntos permitem responder perguntas como:</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">📊</div>
+      <h5>O funil está funcionando?</h5>
+      <p>Quantas conversas evoluem de um estágio para o próximo? Onde as pessoas param?</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🏷️</div>
+      <h5>O que os clientes estão dizendo?</h5>
+      <p>Quais situações aparecem com mais frequência? Quantos pediram boleto? Quantos contestaram a dívida?</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔁</div>
+      <h5>Por que a IA transferiu para humano?</h5>
+      <p>Quais motivos geraram mais transbordos? É possível reduzir isso?</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📈</div>
+      <h5>A situação está melhorando?</h5>
+      <p>As tags de intenção de pagamento cresceram no período? A taxa de retenção subiu?</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     2. O QUE SÃO TAGS
+════════════════════════════════════════════ -->
+<section id="o-que-sao-tags">
+  <span class="section-label">02 — Conceito</span>
+  <h2 class="section-title">O que são tags e como elas ajudam na análise</h2>
+
+  <p>Uma <strong>tag</strong> é uma etiqueta aplicada pelo agente de IA ao perfil do contato durante a conversa. Ela registra em uma palavra ou frase curta o que foi identificado naquele atendimento.</p>
+
+  <div class="callout info">
+    <div class="callout-icon">💡</div>
+    <div>
+      <strong>Analogia simples</strong>
+      <p>Pense em tags como post-its que o atendente coloca na ficha do cliente: "pediu boleto", "prometeu pagar sexta", "contestou a dívida". São anotações rápidas que registram o contexto para uso futuro.</p>
+    </div>
+  </div>
+
+  <h3>Exemplos de tags do sistema</h3>
+  <div class="tag-list">
+    <span class="tag-chip">🤝 Encaminhado para humano</span>
+    <span class="tag-chip">💰 Pagamento confirmado</span>
+    <span class="tag-chip">📋 pediu_boleto</span>
+    <span class="tag-chip">✅ Interesse em pagar</span>
+    <span class="tag-chip">📅 Promessa de pagamento</span>
+    <span class="tag-chip">⚠️ Cobrança indevida</span>
+    <span class="tag-chip">⚖️ Ação judicial</span>
+    <span class="tag-chip">🔁 Negociação ativa</span>
+    <span class="tag-chip">🔒 disputa_divida</span>
+    <span class="tag-chip">🚫 Não perturbe</span>
+    <span class="tag-chip">❓ Sem resolução</span>
+    <span class="tag-chip">📞 Contato errado</span>
+  </div>
+
+  <h3>Quem aplica as tags?</h3>
+  <p>O agente de IA aplica as tags <strong>automaticamente</strong> durante o atendimento, com base no que o cliente disse e no que aconteceu na conversa. O operador humano não precisa fazer isso manualmente — o sistema registra tudo sozinho.</p>
+
+  <h3>Por que as tags importam?</h3>
+  <p>Sem as tags, você teria apenas números: quantas conversas ocorreram, quantas resultaram em pagamento. Com as tags, você consegue entender o <em>porquê</em> por trás dos números: dos clientes que não pagaram, quantos disseram que iam pagar mas não pagaram? Quantos estavam contestando a dívida? Quantos pediram um canal diferente?</p>
+</section>
+
+<!-- ════════════════════════════════════════════
+     3. RELAÇÃO TAGS / FUNIL
+════════════════════════════════════════════ -->
+<section id="relacao-funil">
+  <span class="section-label">03 — Relação</span>
+  <h2 class="section-title">A relação entre tags, funil e atendimento da IA</h2>
+
+  <p>Tags e funil são dois sistemas complementares que juntos formam uma visão completa do atendimento:</p>
+
+  <div class="compare-grid">
+    <div class="compare-box left">
+      <h5>🏷️ Tags — O QUÊ aconteceu</h5>
+      <ul>
+        <li>Registram situações específicas da conversa</li>
+        <li>Ficam associadas ao contato permanentemente</li>
+        <li>Permitem filtrar e segmentar contatos</li>
+        <li>Aparecem em rankings e tendências</li>
+        <li>São orientadas ao conteúdo do atendimento</li>
+      </ul>
+    </div>
+    <div class="compare-box right">
+      <h5>📊 Funil — ONDE a conversa chegou</h5>
+      <ul>
+        <li>Representam o estágio de progressão da negociação</li>
+        <li>Mostram onde as conversas avançaram ou pararam</li>
+        <li>Permitem identificar gargalos no processo</li>
+        <li>São sequenciais: cada estágio leva ao próximo</li>
+        <li>São orientados ao resultado do atendimento</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Como o funil funciona</h3>
+  <p>O funil representa a jornada que uma conversa percorre desde o primeiro contato até a resolução. Cada estágio tem um nome que indica o estado da negociação:</p>
+
+  <div class="funnel-diagram">
+    <div class="funnel-stage">
+      <div class="dot" style="background:#eab308"></div>
+      <div><strong>Contato Iniciado</strong> — IA entrou em contato pela primeira vez</div>
+    </div>
+    <div class="funnel-connector">
+      <span class="funnel-arrow">↓</span>
+      <span class="adv">75% avançaram</span> &nbsp;·&nbsp; <span class="drop">25% pararam aqui</span>
+    </div>
+    <div class="funnel-stage">
+      <div class="dot" style="background:#3b82f6"></div>
+      <div><strong>Solicitou Pagamento</strong> — cliente recebeu a proposta de quitação</div>
+    </div>
+    <div class="funnel-connector">
+      <span class="funnel-arrow">↓</span>
+      <span class="adv">avançaram para negociação</span>
+    </div>
+    <div class="funnel-stage">
+      <div class="dot" style="background:#a855f7"></div>
+      <div><strong>Pediu Renegociação</strong> — cliente solicitou condições diferentes</div>
+    </div>
+    <div class="funnel-connector">
+      <span class="funnel-arrow">↓</span>
+      <span class="adv">comprometimento formal</span>
+    </div>
+    <div class="funnel-stage">
+      <div class="dot" style="background:#22c55e"></div>
+      <div><strong>Promessa de Pagamento</strong> — cliente se comprometeu com data</div>
+    </div>
+    <div class="funnel-connector">
+      <span class="funnel-arrow">↓</span>
+      <span class="adv">resolução financeira</span>
+    </div>
+    <div class="funnel-stage">
+      <div class="dot" style="background:#10b981"></div>
+      <div><strong>Acordo Fechado / Pagamento Confirmado</strong></div>
+    </div>
+    <div class="funnel-connector">
+      <span class="funnel-arrow">↓</span>
+      <span style="color:var(--muted)">saída por transferência ou encerramento</span>
+    </div>
+    <div class="funnel-stage">
+      <div class="dot" style="background:#ef4444"></div>
+      <div><strong>Transferiu p/ Humano</strong> — IA encaminhou para atendimento humano</div>
+    </div>
+  </div>
+
+  <div class="callout tip">
+    <div class="callout-icon">🔗</div>
+    <div>
+      <strong>Tags e funil se complementam</strong>
+      <p>Um contato pode ter a tag <code>Promessa de pagamento</code> (tag) e estar no estágio <em>Pediu Renegociação</em> (funil) ao mesmo tempo. A tag diz o que o cliente disse; o funil diz onde a conversa chegou formalmente.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     4. ONDE VISUALIZAR
+════════════════════════════════════════════ -->
+<section id="onde-visualizar">
+  <span class="section-label">04 — Navegação</span>
+  <h2 class="section-title">Onde visualizar tags no sistema</h2>
+
+  <p>As métricas de tags e funil estão disponíveis em <strong>dois locais</strong> distintos do sistema, cada um com um foco diferente:</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">📊</div>
+      <h5>Dashboard › Performance da IA</h5>
+      <p>Visão executiva e operacional. Cobre o período global configurado no dashboard (ex: "últimos 30 dias" para toda a operação).</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🤖</div>
+      <h5>Agente IA › Métricas</h5>
+      <p>Análise focada no agente específico. Período e granularidade independentes. Inclui intents, sentimento e crescimento por tag.</p>
+    </div>
+  </div>
+
+  <h3>Como acessar: Dashboard › Performance da IA</h3>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h5>Clique em "Dashboard" no menu lateral esquerdo</h5>
+        <p>O Dashboard é a tela principal do sistema.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h5>Selecione o período desejado no filtro superior</h5>
+        <p>Exemplo: "15/02 – 29/04". Este período afeta todos os gráficos desta aba.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h5>Clique na aba "Performance da IA" na barra de tabs</h5>
+        <p>As tabs disponíveis incluem Visão Executiva, Atributos, Eficiência Operacional, Performance de Cobranças e <strong>Performance da IA</strong>.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>Como acessar: Agente IA › Métricas</h3>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h5>Clique em "Agente IA" no menu lateral esquerdo</h5>
+        <p>Este item abre a configuração e monitoramento do agente.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h5>Clique na aba "Métricas" na barra de tabs interna</h5>
+        <p>As tabs incluem Versões, Personalidade, Diretrizes, Regras, Prompts, Funil, Playground, Conversas, Conhecimento e <strong>Métricas</strong>.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h5>Ajuste o período com os botões no topo da seção</h5>
+        <p>Opções: 7 dias, 30 dias, 90 dias, Este mês, Custom.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     5. DASHBOARD PERFORMANCE DA IA
+════════════════════════════════════════════ -->
+<section id="dashboard-performance">
+  <span class="section-label">05 — Dashboard</span>
+  <h2 class="section-title">Dashboard › Performance da IA</h2>
+
+  <p>Esta é a tela principal de monitoramento da performance do agente. Ela fornece uma visão consolidada de todo o período selecionado e é o ponto de partida para análises executivas e operacionais.</p>
+
+  <div class="screenshot">
+    <img src="../torre_imagens/dashboard_performance_da_ia.png" alt="Dashboard Performance da IA" />
+    <div class="screenshot-caption">Tela completa do Dashboard › Performance da IA com KPIs, gráfico de evolução do funil e tabela de motivos de transbordo.</div>
+  </div>
+
+  <h3>Os 4 KPIs principais</h3>
+  <p>Na parte superior da tela, quatro indicadores resumem a performance do período:</p>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-value" style="color:#6366f1">998</div>
+      <div class="kpi-label">Atendimentos Iniciados</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-value" style="color:#22c55e">63,7%</div>
+      <div class="kpi-label">Taxa de Retenção</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-value" style="color:#3b82f6">0</div>
+      <div class="kpi-label">Promessas pela IA</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-value" style="color:#ef4444">382</div>
+      <div class="kpi-label">Transbordos</div>
+    </div>
+  </div>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Indicador</th>
+          <th>O que significa</th>
+          <th>O que monitorar</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Atendimentos Iniciados</strong></td>
+          <td>Total de conversas que a IA abriu no período</td>
+          <td>Volume total da operação. Compara com períodos anteriores para ver crescimento.</td>
+        </tr>
+        <tr>
+          <td><strong>Taxa de Retenção</strong></td>
+          <td>% de conversas resolvidas sem precisar de um humano</td>
+          <td>Quanto maior, mais eficiente a IA. Abaixo de 50% pode indicar problemas no fluxo.</td>
+        </tr>
+        <tr>
+          <td><strong>Promessas pela IA</strong></td>
+          <td>Acordos de pagamento fechados automaticamente</td>
+          <td>Mede o impacto financeiro direto do agente. Crescimento indica maturidade da IA.</td>
+        </tr>
+        <tr>
+          <td><strong>Transbordos</strong></td>
+          <td>Conversas transferidas para atendimento humano</td>
+          <td>Monitorar tendência. Picos podem indicar problemas no script ou situações incomuns.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Evolução do Funil IA</h3>
+  <p>O gráfico de área colorido abaixo dos KPIs mostra como a distribuição de conversas pelos estágios do funil evoluiu ao longo do tempo. Cada cor representa um estágio diferente.</p>
+
+  <div class="callout info">
+    <div class="callout-icon">📊</div>
+    <div>
+      <strong>Como ler o gráfico de evolução</strong>
+      <p>O eixo horizontal é o tempo (datas). O eixo vertical é o volume de conversas. Quando uma cor aumenta, significa que mais conversas chegaram àquele estágio naquele período. Picos em vermelho (Transferiu p/ Humano) indicam dias com alto volume de transbordos.</p>
+    </div>
+  </div>
+
+  <p>A legenda na base do gráfico identifica cada cor. Passe o mouse sobre o gráfico para ver os valores exatos de cada estágio em uma data específica.</p>
+
+  <h3>Tags de conversa — Ranking e Evolução</h3>
+  <p>Mais abaixo na mesma tela (após a seção de Motivos de Transbordo e Métricas do Funil), existe a seção <strong>Tags de conversa</strong>, com dois componentes visuais:</p>
+
+  <div class="screenshot">
+    <img src="../torre_imagens/tags_de_conversa_ranking.png" alt="Tags de conversa: ranking e evolução" />
+    <div class="screenshot-caption">Seção "Tags de conversa" com o ranking das 10 tags mais frequentes (esquerda) e a evolução das 5 principais ao longo do tempo (direita).</div>
+  </div>
+
+  <div class="compare-grid">
+    <div class="compare-box left">
+      <h5>📊 Ranking de tags (Top 10)</h5>
+      <ul>
+        <li>Barras horizontais com a contagem de cada tag</li>
+        <li>Ordenado da mais frequente para a menos</li>
+        <li>Mostra o nome da tag e o número absoluto</li>
+        <li>Permite identificar rapidamente os principais padrões</li>
+      </ul>
+    </div>
+    <div class="compare-box right">
+      <h5>📈 Evolução por tag (Top 5)</h5>
+      <ul>
+        <li>Gráfico de linhas com as 5 tags mais frequentes</li>
+        <li>Mostra como cada tag evoluiu dia a dia</li>
+        <li>Ideal para identificar tendências e sazonalidades</li>
+        <li>Cada linha tem cor distinta com legenda</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout tip">
+    <div class="callout-icon">🎯</div>
+    <div>
+      <strong>Dica de uso: comparar ranking com evolução</strong>
+      <p>Use o ranking para entender o volume total. Use a evolução para ver se uma tag está crescendo ou diminuindo. Uma tag que aparece pouco no ranking mas está crescendo rapidamente na evolução merece atenção — pode ser um padrão emergente.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     6. MOTIVOS DE TRANSBORDO
+════════════════════════════════════════════ -->
+<section id="motivos-transbordo">
+  <span class="section-label">06 — Transbordos</span>
+  <h2 class="section-title">Motivos de transbordo e visualização de conversas</h2>
+
+  <p>A seção <strong>Motivos de Transbordo</strong> é uma das funcionalidades mais valiosas para gestores e analistas. Ela lista os principais motivos pelos quais o agente de IA transferiu o atendimento para um operador humano.</p>
+
+  <div class="screenshot">
+    <img src="../torre_imagens/motivos_de_transbordo.png" alt="Tabela de motivos de transbordo" />
+    <div class="screenshot-caption">Tabela completa de motivos de transbordo com ranking, quantidade e percentual. As linhas são clicáveis.</div>
+  </div>
+
+  <h3>Como ler a tabela</h3>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Coluna</th>
+          <th>O que significa</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>—</td>
+          <td><strong>Motivo</strong></td>
+          <td>O motivo pelo qual a IA transferiu a conversa. Pode ser o que o cliente pediu ou uma situação que a IA identificou como fora do seu escopo.</td>
+        </tr>
+        <tr>
+          <td>—</td>
+          <td><strong>Quantidade</strong></td>
+          <td>Total de conversas transferidas por esse motivo no período selecionado.</td>
+        </tr>
+        <tr>
+          <td>—</td>
+          <td><strong>%</strong></td>
+          <td>Percentual desse motivo em relação ao total de transbordos. Soma 100% quando considerados todos os motivos.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="highlight-box">
+    <p><strong>Exemplo real:</strong> No período analisado, <strong>"Solicitou negociação manual"</strong> representou 79,5% de todos os transbordos (232 de 292 conversas). Isso indica que a grande maioria das transferências ocorreu porque o cliente pediu explicitamente para falar com um humano para negociar — não por falha da IA.</p>
+  </div>
+
+  <h3>Clicando em um motivo — drill-down de conversas</h3>
+  <p>Cada linha da tabela é <strong>clicável</strong>. Ao clicar em um motivo, um painel lateral abre mostrando todas as conversas relacionadas àquele motivo de transbordo.</p>
+
+  <div class="screenshot">
+    <img src="../torre_imagens/motivos_de_transbordo_ao_clicar.png" alt="Painel de conversas ao clicar em um motivo de transbordo" />
+    <div class="screenshot-caption">Painel lateral exibindo as 112 conversas encontradas para o motivo "Solicitou negociação manual", com nome, telefone, documento e horário de cada contato.</div>
+  </div>
+
+  <h4>O que o painel mostra</h4>
+  <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;margin:14px 0">
+    <li style="display:flex;gap:8px;font-size:14px"><span style="color:var(--accent)">●</span> <strong style="color:#fff;min-width:80px">Título:</strong> <span style="color:var(--muted)">o motivo clicado (ex: "Solicitou negociação manual")</span></li>
+    <li style="display:flex;gap:8px;font-size:14px"><span style="color:var(--accent)">●</span> <strong style="color:#fff;min-width:80px">Contador:</strong> <span style="color:var(--muted)">total de conversas encontradas (ex: "112 conversas encontradas")</span></li>
+    <li style="display:flex;gap:8px;font-size:14px"><span style="color:var(--accent)">●</span> <strong style="color:#fff;min-width:80px">Nome:</strong> <span style="color:var(--muted)">nome completo do contato</span></li>
+    <li style="display:flex;gap:8px;font-size:14px"><span style="color:var(--accent)">●</span> <strong style="color:#fff;min-width:80px">Telefone:</strong> <span style="color:var(--muted)">número de WhatsApp do contato</span></li>
+    <li style="display:flex;gap:8px;font-size:14px"><span style="color:var(--accent)">●</span> <strong style="color:#fff;min-width:80px">CPF/CNPJ:</strong> <span style="color:var(--muted)">documento do contato</span></li>
+    <li style="display:flex;gap:8px;font-size:14px"><span style="color:var(--accent)">●</span> <strong style="color:#fff;min-width:80px">Data/hora:</strong> <span style="color:var(--muted)">quando ocorreu o transbordo</span></li>
+  </ul>
+
+  <h3>Abrindo a conversa completa</h3>
+  <p>Ao clicar em um contato na lista, a conversa completa abre em um segundo painel (uma janela sobre o painel lateral). Você pode ler cada mensagem trocada entre o cliente e a IA, incluindo o momento exato em que a IA decidiu transferir para o atendente humano.</p>
+
+  <div class="screenshot">
+    <img src="../torre_imagens/motivos_de_transbordo_ao_clicar_parte_2.png" alt="Conversa completa com o cliente" />
+    <div class="screenshot-caption">Conversa completa de "Ivan Lima da Silva" mostrando as mensagens da IA, as respostas do cliente e o momento da transferência para atendimento humano.</div>
+  </div>
+
+  <div class="callout good">
+    <div class="callout-icon">🔍</div>
+    <div>
+      <strong>Por que isso é poderoso para auditoria</strong>
+      <p>Você pode auditar exatamente <em>o que</em> foi dito antes da transferência. Isso responde: a IA errou? O cliente estava com uma situação incomum? O script precisa ser ajustado? É a ferramenta ideal para melhorar o agente de forma contínua.</p>
+    </div>
+  </div>
+
+  <h3>Casos de uso típicos</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">🔎</div>
+      <h5>Auditoria de qualidade</h5>
+      <p>Revise as conversas de um motivo específico para verificar se a IA se comportou corretamente.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">✏️</div>
+      <h5>Melhoria do script</h5>
+      <p>Se muitos clientes pedem o mesmo, pode ser sinal de que a IA deveria oferecer aquilo automaticamente.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📞</div>
+      <h5>Priorização humana</h5>
+      <p>A lista de contatos é um insumo para o time humano saber quem contactar e com qual contexto.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📉</div>
+      <h5>Redução de transbordos</h5>
+      <p>Identifique os motivos mais frequentes e treine a IA para resolver esses casos sem precisar transferir.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     7. MÉTRICAS DO FUNIL
+════════════════════════════════════════════ -->
+<section id="metricas-funil">
+  <span class="section-label">07 — Funil</span>
+  <h2 class="section-title">Métricas do funil — análise detalhada</h2>
+
+  <p>Abaixo da tabela de Motivos de Transbordo, existe a seção <strong>Métricas do Funil</strong> com análise aprofundada sobre como as conversas se distribuem e transitam entre os estágios. Esta seção tem seu próprio seletor de período (independente do período global do Dashboard).</p>
+
+  <h3>Conversas por estágio — aba Histórico</h3>
+  <p>A aba <strong>Histórico</strong> mostra um gráfico de barras horizontais com o volume total de conversas que <em>passaram</em> por cada estágio durante o período. É a visão acumulada.</p>
+
+  <div class="screenshot">
+    <img src="../torre_imagens/metricas do funil e drop-off-entre estagios.png" alt="Métricas do funil e drop-off entre estágios" />
+    <div class="screenshot-caption">Histórico de conversas por estágio (barras horizontais) e tabela de Drop-off entre estágios mostrando conversas, não avançaram e percentual de abandono.</div>
+  </div>
+
+  <div class="callout info">
+    <div class="callout-icon">📌</div>
+    <div>
+      <strong>Histórico vs Estado Atual</strong>
+      <p><strong>Histórico</strong>: quantas conversas já passaram por cada estágio em algum momento do período. Uma conversa pode contar em múltiplos estágios.<br/><strong>Estado Atual</strong>: em qual estágio cada conversa está <em>agora</em>. Uma conversa conta apenas no estágio mais recente.</p>
+    </div>
+  </div>
+
+  <h3>Drop-off entre estágios</h3>
+  <p>A tabela de <strong>Drop-off</strong> mostra com precisão o que acontece na transição entre cada par de estágios consecutivos:</p>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Coluna</th>
+          <th>Significado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>De</strong></td>
+          <td>Estágio de origem da transição</td>
+        </tr>
+        <tr>
+          <td><strong>Para</strong></td>
+          <td>Próximo estágio esperado</td>
+        </tr>
+        <tr>
+          <td><strong>Conversas</strong></td>
+          <td>Total de conversas que chegaram ao estágio "De"</td>
+        </tr>
+        <tr>
+          <td><strong>Não avançaram</strong></td>
+          <td>Quantas ficaram paradas nesse estágio (número absoluto)</td>
+        </tr>
+        <tr>
+          <td><strong>Drop-off %</strong></td>
+          <td>Percentual de abandono: conversas que não progrediram</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout warn">
+    <div class="callout-icon">⚡</div>
+    <div>
+      <strong>Atenção: linhas destacadas em vermelho</strong>
+      <p>Linhas com Drop-off muito alto (próximo de 100%) podem indicar gargalos críticos onde quase nenhuma conversa avança. Linhas com <strong>"+ entradas diretas"</strong> indicam que um estágio recebe mais conversas do que o anterior, o que é normal quando clientes pulam etapas.</p>
+    </div>
+  </div>
+
+  <h3>Aba Fluxo de Transições</h3>
+  <p>A aba <strong>Fluxo de Transições</strong> oferece a visualização mais completa do funil, combinando o diagrama em cascata com o gráfico de abandono.</p>
+
+  <div class="screenshot">
+    <img src="../torre_imagens/fluxo_de_transicoes.png" alt="Fluxo de transições com cascata e drop-off" />
+    <div class="screenshot-caption">Aba "Fluxo de Transições" mostrando o diagrama em cascata (esquerda), o gráfico de taxa de abandono por estágio (direita) e a tabela de drop-off completa abaixo.</div>
+  </div>
+
+  <h4>Diagrama em cascata (lado esquerdo)</h4>
+  <p>Cada estágio é um card com barra proporcional ao volume. Entre os estágios, o sistema mostra:</p>
+  <ul style="list-style:none;display:flex;flex-direction:column;gap:6px;margin:12px 0 14px">
+    <li style="display:flex;gap:8px;font-size:14px"><span style="color:var(--green)">▲</span> <span>Em verde: percentual e número absoluto de conversas que <strong>avançaram</strong> para o próximo estágio</span></li>
+    <li style="display:flex;gap:8px;font-size:14px"><span style="color:var(--red)">▼</span> <span>Em vermelho: número e percentual de conversas que <strong>abandonaram</strong> (não avançaram)</span></li>
+    <li style="display:flex;gap:8px;font-size:14px"><span style="color:var(--blue)">▶</span> <span>Em azul: seta de "entradas diretas no próximo estágio" (quando o próximo recebe mais conversas que o atual)</span></li>
+  </ul>
+
+  <h4>Taxa de abandono por estágio (lado direito)</h4>
+  <p>Gráfico de barras horizontais mostrando o percentual de abandono em cada transição. Estágios com a barra mais longa têm mais dificuldade de avançar — são os gargalos do processo.</p>
+
+  <div class="callout tip">
+    <div class="callout-icon">💡</div>
+    <div>
+      <strong>Clique em qualquer barra para ver detalhes</strong>
+      <p>Ao clicar em um estágio no diagrama ou no gráfico de barras, um painel lateral abre com métricas detalhadas daquele estágio: total de conversas, taxa de avanço, quantas não avançaram e a posição no funil.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     8. AGENTE IA › MÉTRICAS
+════════════════════════════════════════════ -->
+<section id="agente-ia-metricas">
+  <span class="section-label">08 — Agente IA</span>
+  <h2 class="section-title">Agente IA › Métricas</h2>
+
+  <p>A área de Métricas dentro de <strong>Agente IA</strong> oferece uma visão focada no comportamento do agente de IA, indo além do funil para incluir análises de linguagem, intenção e comparativo entre períodos.</p>
+
+  <div class="screenshot">
+    <img src="../torre_imagens/agente_ia_metricas_conversas_por_dia.png" alt="Agente IA Métricas — conversas por dia" />
+    <div class="screenshot-caption">Tela principal de Métricas do Agente IA mostrando KPIs, gráfico de conversas por dia, Top intents detectados, sentimento das mensagens e início da seção de Tags.</div>
+  </div>
+
+  <h3>KPIs exclusivos desta área</h3>
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-value" style="color:#6366f1">1.559</div>
+      <div class="kpi-label">Conversas</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-value" style="color:#22c55e">5.000</div>
+      <div class="kpi-label">Mensagens (turnos)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-value" style="color:#3b82f6">1.076</div>
+      <div class="kpi-label">Intents detectados</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-value" style="color:#eab308">13%</div>
+      <div class="kpi-label">Cobertura de sentimento</div>
+    </div>
+  </div>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>KPI</th>
+          <th>O que mede</th>
+          <th>Como interpretar</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Conversas</strong></td>
+          <td>Total de conversas únicas no período</td>
+          <td>Volume base de atendimento. Comparar com períodos anteriores.</td>
+        </tr>
+        <tr>
+          <td><strong>Mensagens</strong></td>
+          <td>Total de turnos de mensagem (ida e volta)</td>
+          <td>Indica a profundidade das conversas. Alto mensagens/conversa = conversas longas.</td>
+        </tr>
+        <tr>
+          <td><strong>Intents detectados</strong></td>
+          <td>Intenções identificadas com X tipos distintos</td>
+          <td>Mostra a variedade de situações que o agente consegue identificar.</td>
+        </tr>
+        <tr>
+          <td><strong>Cobertura de sentimento</strong></td>
+          <td>% das mensagens que tiveram análise de sentimento</td>
+          <td>Indica cobertura analítica. Mensagens curtas podem não ter sentimento detectável.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Conversas por dia</h3>
+  <p>O gráfico de linhas mostra o volume diário de conversas ao longo do período. Útil para identificar dias de pico, quedas incomuns ou padrões semanais (ex: menor volume nos finais de semana).</p>
+
+  <h3>Top intents detectados</h3>
+  <p>Barras horizontais mostrando as intenções mais identificadas pelo agente. Exemplos: "Pedido de Comprovante", "Estado de Compromisso", "Recusa de Pagamento", "Promessa de Pagamento". Isso é diferente das tags — <em>intents</em> são classificações automáticas de linguagem; <em>tags</em> são anotações contextuais mais ricas.</p>
+
+  <h3>Sentimento das mensagens</h3>
+  <p>Gráfico de pizza com a distribuição de sentimento detectado: <span style="color:#6b7280">Neutro (85%)</span>, <span style="color:#ef4444">Negativo (7%)</span>, <span style="color:#22c55e">Positivo (8%)</span>. Serve para entender o "clima" geral das interações.</p>
+
+  <h3>Tags de conversa — Ranking e Crescimento por tag</h3>
+  <p>Na parte inferior da tela de Métricas, está a seção de <strong>Tags de conversa</strong>. Ela inclui o mesmo <em>Ranking de tags</em> e <em>Evolução por tag</em> presentes no Dashboard, mas adiciona uma funcionalidade exclusiva:</p>
+
+  <div class="screenshot">
+    <img src="../torre_imagens/métricas_ia_crescimento_por_tag.png" alt="Crescimento por tag no Agente IA Métricas" />
+    <div class="screenshot-caption">Tabela "Crescimento por tag" comparando o período anterior com o período atual e calculando a variação percentual. Tags com crescimento alto aparecem destacadas em verde ou vermelho.</div>
+  </div>
+
+  <h4>Tabela de Crescimento por tag</h4>
+  <p>Esta tabela compara <strong>dois períodos consecutivos</strong> para cada tag, mostrando:</p>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Coluna</th>
+          <th>Significado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Tag</strong></td>
+          <td>Nome da tag registrada pelo agente</td>
+        </tr>
+        <tr>
+          <td><strong>Período anterior</strong></td>
+          <td>Contagem dessa tag no período imediatamente antes do selecionado</td>
+        </tr>
+        <tr>
+          <td><strong>Período atual</strong></td>
+          <td>Contagem dessa tag no período selecionado</td>
+        </tr>
+        <tr>
+          <td><strong>Variação</strong></td>
+          <td>Crescimento ou queda percentual. Verde = cresceu, Vermelho = caiu, — = não havia dados no anterior</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout good">
+    <div class="callout-icon">📈</div>
+    <div>
+      <strong>Variação de +1800%: o que significa?</strong>
+      <p>Quando a tag tinha 1 ocorrência no período anterior e passou para 18, a variação é +1700%. Esses valores altos em percentual normalmente indicam tags que eram raras e começaram a aparecer mais — ou o contrário. Olhe os valores absolutos (Período anterior e atual) para ter o contexto correto.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     9. DIFERENÇAS ENTRE AS ÁREAS
+════════════════════════════════════════════ -->
+<section id="diferencas">
+  <span class="section-label">09 — Comparação</span>
+  <h2 class="section-title">Diferenças entre Dashboard e Métricas do Agente IA</h2>
+
+  <p>As duas áreas compartilham informações de tags, mas têm propósitos e capacidades distintos. A tabela abaixo resume as diferenças práticas:</p>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Característica</th>
+          <th>Dashboard › Performance da IA</th>
+          <th>Agente IA › Métricas</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Foco principal</strong></td>
+          <td>Resultado operacional (KPIs, funil, transbordos)</td>
+          <td>Comportamento do agente (linguagem, intents, sentimento)</td>
+        </tr>
+        <tr>
+          <td><strong>Período</strong></td>
+          <td>Compartilha com o período global do Dashboard</td>
+          <td>Período próprio e independente (7d, 30d, 90d…)</td>
+        </tr>
+        <tr>
+          <td><strong>Tags: Ranking</strong></td>
+          <td><span class="pill pill-green">✓ Presente</span></td>
+          <td><span class="pill pill-green">✓ Presente</span></td>
+        </tr>
+        <tr>
+          <td><strong>Tags: Evolução por tag</strong></td>
+          <td><span class="pill pill-green">✓ Presente</span></td>
+          <td><span class="pill pill-green">✓ Presente</span></td>
+        </tr>
+        <tr>
+          <td><strong>Tags: Crescimento comparativo</strong></td>
+          <td><span class="pill pill-red">✗ Ausente</span></td>
+          <td><span class="pill pill-blue">✓ Exclusivo aqui</span></td>
+        </tr>
+        <tr>
+          <td><strong>Motivos de transbordo</strong></td>
+          <td><span class="pill pill-green">✓ Com drill-down</span></td>
+          <td><span class="pill pill-red">✗ Ausente</span></td>
+        </tr>
+        <tr>
+          <td><strong>Funil completo (cascata + drop-off)</strong></td>
+          <td><span class="pill pill-green">✓ Presente</span></td>
+          <td><span class="pill pill-red">✗ Ausente</span></td>
+        </tr>
+        <tr>
+          <td><strong>Top intents detectados</strong></td>
+          <td><span class="pill pill-red">✗ Ausente</span></td>
+          <td><span class="pill pill-blue">✓ Exclusivo aqui</span></td>
+        </tr>
+        <tr>
+          <td><strong>Sentimento das mensagens</strong></td>
+          <td><span class="pill pill-red">✗ Ausente</span></td>
+          <td><span class="pill pill-blue">✓ Exclusivo aqui</span></td>
+        </tr>
+        <tr>
+          <td><strong>Conversas por dia</strong></td>
+          <td><span class="pill pill-red">✗ Ausente</span></td>
+          <td><span class="pill pill-blue">✓ Exclusivo aqui</span></td>
+        </tr>
+        <tr>
+          <td><strong>Auditoria de conversa individual</strong></td>
+          <td><span class="pill pill-green">✓ Via transbordo</span></td>
+          <td><span class="pill pill-red">✗ Ausente aqui</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Quando usar cada área</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">📊</div>
+      <h5>Use o Dashboard quando…</h5>
+      <p>Você precisa de uma visão executiva rápida, quer entender o funil completo, ou precisa auditar conversas de transbordo específicas.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🤖</div>
+      <h5>Use Agente IA › Métricas quando…</h5>
+      <p>Você quer comparar períodos, entender intents e sentimento, ou analisar o crescimento/queda de tags específicas ao longo do tempo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     10. EXEMPLOS PRÁTICOS
+════════════════════════════════════════════ -->
+<section id="exemplos">
+  <span class="section-label">10 — Prática</span>
+  <h2 class="section-title">Exemplos práticos de uso</h2>
+
+  <h3>Exemplo 1: Investigar por que transbordos aumentaram</h3>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h5>Acesse Dashboard › Performance da IA</h5>
+        <p>Selecione o período onde o aumento ocorreu.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h5>Verifique o KPI "Transbordos"</h5>
+        <p>Compare com o período anterior para confirmar o aumento.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h5>Olhe a tabela "Motivos de Transbordo"</h5>
+        <p>Identifique quais motivos cresceram. Um motivo novo no topo da lista é sinal de atenção.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h5>Clique no motivo suspeito</h5>
+        <p>Abra o painel de conversas e leia algumas para entender o padrão.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <h5>Ajuste o script ou as regras do agente</h5>
+        <p>Com base no que você leu, trabalhe com a equipe de IA para resolver o problema.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>Exemplo 2: Medir o impacto de uma melhoria no agente</h3>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h5>Acesse Agente IA › Métricas</h5>
+        <p>Selecione um período de 30 dias após a mudança implementada.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h5>Consulte a tabela "Crescimento por tag"</h5>
+        <p>Verifique se tags como "Pagamento confirmado" e "Promessa de pagamento" cresceram.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h5>Verifique se tags negativas diminuíram</h5>
+        <p>Tags como "Sem resolução", "Cobrança indevida" ou "Encaminhado para humano" devem ter caído.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h5>Volte ao Dashboard e compare o funil</h5>
+        <p>O Drop-off nos estágios críticos diminuiu? Mais conversas chegam até Pagamento Confirmado?</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>Exemplo 3: Identificar um gargalo no funil</h3>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h5>Acesse Dashboard › Performance da IA → Métricas do Funil</h5>
+        <p>Clique na aba "Fluxo de Transições".</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h5>Identifique o estágio com o maior drop-off</h5>
+        <p>Procure pela linha vermelha mais longa no gráfico de barras ou a maior porcentagem na tabela.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h5>Clique no estágio para ver detalhes</h5>
+        <p>O painel lateral mostrará o total de conversas, quantas avançaram e quantas ficaram paradas.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h5>Correlacione com as tags</h5>
+        <p>Verifique se as tags de conversas paradas nesse estágio têm padrão (ex: muitos "pediu_parcelamento" mas o agente não oferece parcelamento).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     11. BOAS PRÁTICAS
+════════════════════════════════════════════ -->
+<section id="boas-praticas">
+  <span class="section-label">11 — Boas práticas</span>
+  <h2 class="section-title">Boas práticas para interpretar os dados</h2>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">⏱️</div>
+      <h5>Compare períodos consistentes</h5>
+      <p>Prefira comparar semanas inteiras ou meses inteiros. Períodos parciais distorcem as médias.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔢</div>
+      <h5>Volume antes de percentual</h5>
+      <p>Um drop-off de 100% pode ser apenas 1 conversa. Olhe sempre o número absoluto junto com o percentual.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📅</div>
+      <h5>Considere sazonalidade</h5>
+      <p>Finais de semana e feriados naturalmente têm menos atendimentos. Picos são esperados em início de mês.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🏷️</div>
+      <h5>Tags novas precisam de contexto</h5>
+      <p>Uma tag aparecendo pela primeira vez pode ser algo que sempre existiu e agora foi categorizada, não necessariamente um problema novo.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📖</div>
+      <h5>Leia as conversas, não só os números</h5>
+      <p>Números dizem o quê. As conversas dizem o porquê. Sempre valide uma hipótese lendo exemplos reais.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔄</div>
+      <h5>Entradas diretas não são abandono</h5>
+      <p>Quando um estágio tem "entradas diretas", significa que clientes chegaram ali sem passar pelo estágio anterior — é comportamento normal, não gargalo.</p>
+    </div>
+  </div>
+
+  <div class="callout warn">
+    <div class="callout-icon">⚠️</div>
+    <div>
+      <strong>Refresh dos dados: materialized view</strong>
+      <p>Algumas métricas agregadas são atualizadas a cada 30 minutos pelo sistema. Se você acabou de fazer uma alteração importante e não vê o reflexo nos dados, aguarde alguns minutos e atualize a página.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     CONCLUSÃO
+════════════════════════════════════════════ -->
+<hr class="divider" />
+
+<section>
+  <div class="highlight-box">
+    <h3 style="margin-top:0;margin-bottom:12px">Resumo rápido</h3>
+    <p>O sistema de <strong>tags</strong> registra o que aconteceu em cada conversa. O <strong>funil</strong> mostra onde cada conversa chegou na jornada de negociação. Juntos, eles transformam milhares de atendimentos individuais em padrões acionáveis.</p>
+    <p style="margin-top:12px">Use o <strong>Dashboard › Performance da IA</strong> para visão executiva, auditoria de transbordos e análise do funil. Use <strong>Agente IA › Métricas</strong> para comparativos entre períodos, análise de intents e tendências de crescimento por tag.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>Torre de Controle · Finza</strong> — Guia do usuário para o sistema de Tags e Funil de Atendimento da IA
+</footer>
+
+</body>
+</html>
